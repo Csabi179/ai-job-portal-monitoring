@@ -273,7 +273,7 @@
                   "uid": "loki"
                 },
                 "editorMode": "code",
-                "expr": "(sum(count_over_time({job=\"matchwise_backend_render_api\"} | json event=\"event\", route=\"route\", method=\"method\", statusCode=\"statusCode\" | event=\"http_request\" | __error__=\"\" | route!~\"(/api/health|/health)\" | method=\"POST\" | route=~\"(/api)?/auth/login\" | statusCode = 401 | __error__=\"\" [5m])) or vector(0)) >= bool 10",
+                "expr": "(sum(count_over_time({job=\"matchwise_backend_render_api\"} | json event=\"event\", route=\"route\", method=\"method\", statusCode=\"statusCode\" | event=\"http_request\" | __error__=\"\" | route!~\"(/api/health|/health)\" | method=\"POST\" | route=~\"(/api)?/auth/login\" | statusCode = 401 | __error__=\"\" [5m])) or vector(0)) >= bool 500",
                 "instant": true,
                 "intervalMs": 1000,
                 "maxDataPoints": 43200,
@@ -394,8 +394,8 @@
           "execErrState": "KeepLast",
           "annotations": {
             "summary": "MatchWise | Render backend | Rejected login burst",
-            "description": "At least 10 logged POST login HTTP 401 responses in a rolling 5-minute window, sustained for 2 minutes. This is a signal to investigate, not proof of an attack.",
-            "runbook_url": "https://github.com/Csabi179/ai-job-portal-monitoring/blob/feat/service-comparison/docs/SERVICE_COMPARISON_ALERTS.md"
+            "description": "At least 500 logged POST login HTTP 401 responses in a rolling 5-minute window, sustained for 2 minutes. This is a signal to investigate, not proof of an attack.",
+            "runbook_url": "https://github.com/Csabi179/ai-job-portal-monitoring/blob/main/docs/SERVICE_COMPARISON_ALERTS.md"
           },
           "labels": {
             "project": "matchwise",

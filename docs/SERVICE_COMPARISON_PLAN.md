@@ -18,7 +18,7 @@ Baseline / Kiindulási commit: c12e4041776545428717647ad3947efe22036e0e.
 | Three permanent resource/security rules / Három állandó új szabály | DEPLOYED / TELEPÍTVE | Live queries, corrected provisioning, screenshots / Lekérdezések, javított betöltés, képek |
 | Synthetic Firing/Resolved test / Szintetikus teszt | PASS | Telegram screenshots for all three / Mindhárom Telegram-üzenetpár |
 | Temporary test cleanup / Teszteltávolítás | CONFIRMED / VISSZAIGAZOLT | Operator confirmation / Üzemeltetői visszajelzés |
-| Real ten-failed-login test / Valódi 10 hibás login | CONFIRMED FIRING / VISSZAIGAZOLT FIRING | Operator report and production alert text / Visszajelzés és riasztásszöveg |
+| Real login test at the previous threshold / Valódi loginpróba a korábbi küszöbbel | CONFIRMED FIRING / VISSZAIGAZOLT FIRING | Operator report and production alert text / Visszajelzés és riasztásszöveg |
 | HU/EN guides, timing example, indexes and test records / Dokumentáció | UPDATED / FRISSÍTVE | This documentation commit / Jelen dokumentációs commit |
 
 ## Where to read / Leírások

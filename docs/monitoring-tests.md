@@ -73,7 +73,7 @@ application 503s are not resolved by this monitoring change.
 
 - Sixteen permanent rules: original twelve outage/monitoring rules plus four resource/security signals. Applied rollout is confirmed by the operator.
 - Render resource API collection, .prom ingestion, systemd timer and Prometheus ingestion confirmed by operator output; Service Comparison dashboard confirmed by screenshots.
-- All three new synthetic tests delivered firing and resolved to the team Telegram group. Operator confirmed cleanup and a real ten-failed-login trigger.
+- All three new synthetic tests delivered firing and resolved to the team Telegram group. Operator confirmed cleanup and a real login trigger at the previous threshold.
 - Earlier collector and Node Exporter delivery evidence remains valid; the other ten original rules have not been individually verified live.
 - Viewer access is confirmed only for Unified Monitoring, not the new comparison dashboard. Four-hour repetition, full-host failure protection and missing-data branches are not established.
 - Monitoring main was fast-forwarded to 10f43d1 on November 19. The operator confirmed every supplied runtime change was already applied with the provided helpers. No additional deployment is required due to this merge; the current live Git checkout HEAD was not re-inventoried.
@@ -130,9 +130,9 @@ The operator subsequently confirmed cleanup succeeded and the system still worke
 <a id="test-21-real-login-alert"></a>
 ## TEST-21 — Real rejected-login alert, 2026-11-18
 
-**Result: operator-reported successful production-rule trigger.** The operator intentionally failed login ten times and supplied firing text for MatchWise | Render backend | Rejected login burst. This is distinct from the TEST fixture: it uses real backend HTTP logs and the permanent rule.
+**Result: operator-reported successful production-rule trigger.** The operator reached the previous login threshold and supplied firing text for MatchWise | Render backend | Rejected login burst. This is distinct from the TEST fixture: it uses real backend HTTP logs and the permanent rule.
 
-The rule counts POST /auth/login or /api/auth/login requests returning 401 across all users in the rolling last five minutes. It evaluates every minute and requires the count condition to remain true for two minutes. No new failed logins are required while the original ten remain in that window. See the [timing example](SERVICE_COMPARISON_ALERTS.md).
+The rule counts POST /auth/login or /api/auth/login requests returning 401 across all users in the rolling last five minutes. It evaluates every minute and requires the count condition to remain true for two minutes. No new failed logins are required while the logged failures remain in that window. See the [timing example](SERVICE_COMPARISON_ALERTS.md).
 
 **Limits:** exact attempt/event/evaluation/receipt times, identities and a production-login resolved message were not supplied. Do not treat the illustrative 12:00 timeline as measured test evidence. Source CPU and 5xx threshold tests remain unverified.
 

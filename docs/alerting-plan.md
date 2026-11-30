@@ -4,7 +4,7 @@
 
 [English version](alerting-plan.en.md) · [Dokumentációjegyzék](README.md)
 
-**Jelenlegi dokumentált állapot (2026. november 18.):** 15 állandó szabály: 12 kiesési/megfigyelési és 3 backend-erőforrás/biztonsági jelzés. Render CPU/RAM-gyűjtés és Service Comparison dashboard telepítve. A három új szabály szintetikus Firing/Resolved Telegram-köre képekkel igazolt; a tesztszabályok eltávolítását és a valódi, 10 hibás loginos próbát az üzemeltető visszaigazolta. Az eredeti collector/Node Exporter kézbesítési bizonyíték megmarad; a többi tíz eredeti szabály teljes éles tesztje nincs igazolva. [Tesztnapló](monitoring-tests.md).
+**Jelenlegi dokumentált állapot (2026. november 18.):** 15 állandó szabály: 12 kiesési/megfigyelési és 3 backend-erőforrás/biztonsági jelzés. Render CPU/RAM-gyűjtés és Service Comparison dashboard telepítve. A három új szabály szintetikus Firing/Resolved Telegram-köre képekkel igazolt; a tesztszabályok eltávolítását és a valódi, korábbi küszöbbel végzett loginpróbát az üzemeltető visszaigazolta. Az eredeti collector/Node Exporter kézbesítési bizonyíték megmarad; a többi tíz eredeti szabály teljes éles tesztje nincs igazolva. [Tesztnapló](monitoring-tests.md).
 
 Konkrét tesztparancsok az eredeti 12 szabályhoz: [magyar](alert-rule-tests.md) · [English](alert-rule-tests.en.md).
 
@@ -36,7 +36,7 @@ A kivett három UID explicit `deleteRules` bejegyzésben szerepel: önmagában a
 |---|---|---|
 | matchwise_backend_cpu_high | Render CPU >80%, friss és érvényes erőforrásméréssel | 5m |
 | matchwise_backend_5xx_burst | Legalább 5 nem health HTTP 5xx a gördülő előző 5 percben | 2m |
-| matchwise_backend_login_burst | Legalább 10 POST login 401 a gördülő előző 5 percben, minden felhasználó együtt | 2m |
+| matchwise_backend_login_burst | Legalább 500 POST login 401 a gördülő előző 5 percben, minden felhasználó együtt | 2m |
 
 A kétperces pending nem követel új hibákat: a már megtörtént események addig számítanak, amíg az ötperces ablakban maradnak. A perc az értékelés gyakorisága. [Részletes idővonal, frissességi kapuk és KeepLast](SERVICE_COMPARISON_ALERTS.md). Az új naplóalapú szabályok Loki A-lekérdezést és Prometheus D-kaput, majd B/E/F/C Grafana-kifejezéseket használnak; nem az alábbi 12 régi szabály egyszerű PromQL-láncát.
 

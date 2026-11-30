@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | MatchWise \| Render backend \| High CPU usage | A Render saját CPU-keretének több mint 80%-a | 5 perc |
 | MatchWise \| Render backend \| HTTP 5xx burst | Legalább 5 naplózott, nem health 5xx válasz az előző 5 percben | 2 perc |
-| MatchWise \| Render backend \| Rejected login burst | Legalább 10 POST /auth/login vagy /api/auth/login kérés 401 válasszal az előző 5 percben | 2 perc |
+| MatchWise \| Render backend \| Rejected login burst | Legalább 500 POST /auth/login vagy /api/auth/login kérés 401 válasszal az előző 5 percben | 2 perc |
 
 ### Az ötperces ablak és a kétperces kivárás
 
@@ -22,12 +22,12 @@ Példa (szemléltető időpontok, nem mért tesztidők):
 
 | Idő | Mi történik? |
 |---|---|
-| 12:00–12:00:30 | 10 hibás login történik, majd nincs újabb. |
-| 12:01 | Az ellenőrzés legalább 10-et talál az előző 5 percben → Pending. |
-| 12:03 | Az előző 5 perc 11:58–12:03: ugyanaz a 10 esemény még benne van → Firing. |
-| 12:05 után | A korábbi események kiesnek az ablakból; amikor 10 alá csökken a szám, a következő sikeres értékelés feloldja a feltételt. |
+| 12:00–12:00:30 | 500 hibás login történik, majd nincs újabb. |
+| 12:01 | Az ellenőrzés legalább 500-et talál az előző 5 percben → Pending. |
+| 12:03 | Az előző 5 perc 11:58–12:03: ugyanaz a 500 esemény még benne van → Firing. |
+| 12:05 után | A korábbi események kiesnek az ablakból; amikor 500 alá csökken a szám, a következő sikeres értékelés feloldja a feltételt. |
 
-A pending azt kéri, hogy a **számláló feltétele** maradjon igaz két percig, nem azt, hogy közben újabb hibák történjenek. Egy rövid, 10 próbálkozásos sorozat is riaszthat. Ha a számláló már a pending alatt 10 alá csökken, a pending megszakad; új küszöbátlépéskor újraindul. A két perc csökkenthet átmeneti küszöbingadozást, de nem bizonyít két percig folyamatos próbálkozást.
+A pending azt kéri, hogy a **számláló feltétele** maradjon igaz két percig, nem azt, hogy közben újabb hibák történjenek. Egy rövid, 500 próbálkozásos sorozat is riaszthat. Ha a számláló már a pending alatt 500 alá csökken, a pending megszakad; új küszöbátlépéskor újraindul. A két perc csökkenthet átmeneti küszöbingadozást, de nem bizonyít két percig folyamatos próbálkozást.
 
 Az ötperces ablak az eredeti naplóesemény idejét használja, nem a Telegram-üzenet érkezési idejét. A naplógyűjtés és továbbítás késése, a percenkénti értékelés és az értesítési csoportosítás további késést okozhat. Ha az adatok hiányoznak vagy a kapu nem érvényes, a KeepLast miatt a korábbi állapot maradhat meg; az itt leírt normál feloldás sikeres értékelést feltételez.
 
@@ -45,7 +45,7 @@ New group: service-comparison-security. Folder: AI Job Portal. Three rules are a
 
 - High CPU usage: over 80% of the Render CPU limit for 5 minutes.
 - HTTP 5xx burst: at least 5 logged non-health 5xx responses in the last 5 minutes, with a 2-minute pending period.
-- Rejected login burst: at least 10 POST /auth/login or /api/auth/login requests returning 401 in the last 5 minutes, with a 2-minute pending period.
+- Rejected login burst: at least 500 POST /auth/login or /api/auth/login requests returning 401 in the last 5 minutes, with a 2-minute pending period.
 
 ### Five-minute window and two-minute pending period
 
@@ -55,12 +55,12 @@ Example times below explain the rule; they are not measured test times.
 
 | Time | What happens? |
 |---|---|
-| 12:00–12:00:30 | Ten failed logins happen, then no more. |
-| 12:01 | The check finds at least ten in the last five minutes → Pending. |
-| 12:03 | The last five minutes are 11:58–12:03. The same ten events still count → Firing. |
-| After 12:05 | Old events leave the window. Once the count falls below ten, the next successful evaluation clears the condition. |
+| 12:00–12:00:30 | 500 failed logins happen, then no more. |
+| 12:01 | The check finds at least 500 in the last five minutes → Pending. |
+| 12:03 | The last five minutes are 11:58–12:03. The same 500 events still count → Firing. |
+| After 12:05 | Old events leave the window. Once the count falls below 500, the next successful evaluation clears the condition. |
 
-The **count condition** must stay true for two minutes. New failures are not required during that time. A short burst of ten attempts can trigger an alert. If the count falls below ten during Pending, Pending stops and starts again only on a new threshold breach. Pending can filter brief threshold changes; it does not prove two minutes of continuous login attempts.
+The **count condition** must stay true for two minutes. New failures are not required during that time. A short burst of 500 attempts can trigger an alert. If the count falls below 500 during Pending, Pending stops and starts again only on a new threshold breach. Pending can filter brief threshold changes; it does not prove two minutes of continuous login attempts.
 
 The window uses original log event time, not Telegram receipt time. Log collection/forwarding, one-minute evaluation and notification grouping can add delays. Missing data or an invalid monitoring gate can retain the earlier state through KeepLast; normal recovery here assumes successful evaluation.
 
@@ -147,9 +147,9 @@ A napló igazolta a hiányos dashboard/panel hivatkozás hibáját. Az új fájl
 
 ## Confirmed final rollout / Visszaigazolt telepítési állapot
 
-After the annotation fix, Grafana started with database=ok. Screenshots show all three production and test rules. All three synthetic tests delivered firing/resolved messages to the team group. Operator confirmed cleanup and reported triggering the real Rejected login burst rule by ten deliberately failed logins; supplied alert text identifies the production rule. Exact real-test timings and a production-login resolved message were not supplied. CPU and 5xx production threshold breaches and missing-data branches are not established by the synthetic test.
+After the annotation fix, Grafana started with database=ok. Screenshots show all three production and test rules. All three synthetic tests delivered firing/resolved messages to the team group. Operator confirmed cleanup and reported triggering the real Rejected login burst rule at the previous login threshold; supplied alert text identifies the production rule. Exact real-test timings and a production-login resolved message were not supplied. CPU and 5xx production threshold breaches and missing-data branches are not established by the synthetic test.
 
-A hibajavítás után a Grafana elindult. A három szintetikus teszt értesítése képekkel igazolt, a tesztszabályok eltávolítását az üzemeltető visszaigazolta. A valódi login-riasztást 10 szándékosan hibás bejelentkezéssel is kipróbálta, és a valódi szabály firing szövegét megadta. Pontos időmérés és a valódi login-próba resolved üzenete nem érkezett; valódi CPU/5xx küszöbátlépést nem állítunk teszteltnek.
+A hibajavítás után a Grafana elindult. A három szintetikus teszt értesítése képekkel igazolt, a tesztszabályok eltávolítását az üzemeltető visszaigazolta. A valódi login-riasztást a korábbi bejelentkezési küszöb elérésével is kipróbálta, és a valódi szabály firing szövegét megadta. Pontos időmérés és a valódi login-próba resolved üzenete nem érkezett; valódi CPU/5xx küszöbátlépést nem állítunk teszteltnek.
 
 ## Fourth rule prepared / Negyedik szabály előkészítve
 

@@ -4,7 +4,7 @@
 
 [Magyar változat](alerting-plan.md) · [Documentation index](README.md)
 
-**Current repository state (December 1, 2026):** 16 permanent rules: 12 outage/monitoring rules plus four backend resource/HTTP signals, including the later 404-burst rule. Render CPU/RAM collection and the Service Comparison dashboard are deployed. Screenshots prove synthetic Firing/Resolved Telegram delivery for all three new rules; the operator confirmed cleanup and a real ten-failed-login test. Earlier collector/Node Exporter delivery evidence remains; the other ten original rules have not been fully tested live. See [test records](monitoring-tests.md).
+**Current repository state (December 1, 2026):** 16 permanent rules: 12 outage/monitoring rules plus four backend resource/HTTP signals, including the later 404-burst rule. Render CPU/RAM collection and the Service Comparison dashboard are deployed. Screenshots prove synthetic Firing/Resolved Telegram delivery for all three new rules; the operator confirmed cleanup and a real login test at the previous threshold. Earlier collector/Node Exporter delivery evidence remains; the other ten original rules have not been fully tested live. See [test records](monitoring-tests.md).
 
 Exact commands for the original 12 rules: [English](alert-rule-tests.en.md) · [Hungarian](alert-rule-tests.md).
 
@@ -36,7 +36,7 @@ The three removed UIDs appear explicitly under `deleteRules`: deleting a provisi
 |---|---|---|
 | matchwise_backend_cpu_high | Render CPU >80% with fresh valid resource data | 5m |
 | matchwise_backend_5xx_burst | At least five non-health HTTP 5xx responses in the rolling last five minutes | 2m |
-| matchwise_backend_login_burst | At least ten POST login 401 responses in the rolling last five minutes, all users combined | 2m |
+| matchwise_backend_login_burst | At least 500 POST login 401 responses in the rolling last five minutes, all users combined | 2m |
 
 The two-minute pending period does not require new failures: earlier events still count while they remain in the five-minute window. One minute is the evaluation frequency. See [timing examples, telemetry gates and KeepLast](SERVICE_COMPARISON_ALERTS.md). New log rules combine a Loki A query, a Prometheus D gate and Grafana B/E/F/C expressions; they differ from the simpler PromQL chain of the original twelve rules below.
 
