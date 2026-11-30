@@ -1,6 +1,6 @@
 # Monitoring Installation Guide
 
-> **Current deployment — 2026-11-19:** The operator confirmed all supplied changes were already applied on Oracle. Monitoring was merged into `main` (`10f43d1`); no reinstallation is required because of that merge. [Current status](DEPLOYMENT_STATUS.md). Earlier rollout entries are historical; commands are retained for future updates or recovery.
+> **Current repository status — 2026-12-01:** Existing request-correlation work is consolidated into main. This documentation/test-data preparation requires no Oracle deployment or service restart. See [current status](DEPLOYMENT_STATUS.md). Older dated rollout notes below retain their historical scope.
 
 ## November 18 feature deployment
 
@@ -152,8 +152,8 @@ Prometheus metrics, Loki log data, Alloy read positions and the Render collector
 3. Install Docker and Docker Compose.
 4. Restore the Grafana volume if historical Grafana data is needed; recover Prometheus/Loki/Alloy volumes separately if their history is required.
 5. Restore the collector private environment file, cursor, SQLite database, textfile metric directory and other private mounts; install systemd service/timer units from `systemd/`.
-6. Start Docker Compose and the two Render-related systemd timers.
-7. Verify Prometheus targets, the five Grafana dashboards, 15 permanent alert rules and collector heartbeat; restore/check folder and dashboard permissions for the Viewer account.
+6. Start the intended Compose profiles (including Caddy public), the two Render-related timers and the browser receiver with its request-journal/Alloy integration; preserve private mounts and origins.
+7. Verify Prometheus targets, the nine Grafana dashboards, 16 permanent alert rules and collector heartbeat; restore/check folder and dashboard permissions for the Viewer account.
 8. Restore/check Caddy volumes and the public .env settings, then follow the HTTPS runbook for DNS/firewall/TLS verification.
 9. Verify English Telegram test delivery to the team group using the private destination setting. No deliberate production outage is needed for a contact-point test.
 

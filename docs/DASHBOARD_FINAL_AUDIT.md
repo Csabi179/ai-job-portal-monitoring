@@ -1,6 +1,10 @@
 # Két dashboard végső felülvizsgálata · 2026-11-19
 
-> **Aktuális telepítési állapot — 2026-11-19:** Az üzemeltető minden átadott módosítást már alkalmazott az Oracle-on. A monitoringág bekerült a `main` ágba (`10f43d1`); emiatt nincs újratelepítési feladat. [Aktuális állapot](DEPLOYMENT_STATUS.md). A korábbi bevezetési bejegyzések történeti állapotok; a parancsok későbbi frissítéshez vagy helyreállításhoz maradnak meg.
+> **English counterpart / Angol megfelelő:** [DASHBOARD_FINAL_AUDIT.en.md](DASHBOARD_FINAL_AUDIT.en.md). Current repository/deployment status is documented in [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md). The dated intermediate installation notes below are historical, not new post-merge tasks.
+
+
+
+> **Current repository status — 2026-12-01:** Existing request-correlation work is consolidated into main. This documentation/test-data preparation requires no Oracle deployment or service restart. See [current status](DEPLOYMENT_STATUS.md). Older dated rollout notes below retain their historical scope.
 
 > **Historical Grafana 13 incident:** an earlier retry restored its files after checking the obsolete legacy table. The [current-storage verifier fix](GRAFANA13_PROVISIONING_VERIFICATION.md) corrected that path; the operator subsequently applied the supplied updates. This is not an outstanding retry request.
 

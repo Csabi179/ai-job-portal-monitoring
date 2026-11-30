@@ -1,6 +1,10 @@
 # Frontend API-forgalom mérése – megvalósítási terv
 
-> **Aktuális telepítési állapot — 2026-11-19:** Az üzemeltető minden átadott módosítást már alkalmazott az Oracle-on. A monitoringág bekerült a `main` ágba (`10f43d1`); emiatt nincs újratelepítési feladat. [Aktuális állapot](DEPLOYMENT_STATUS.md). A korábbi bevezetési bejegyzések történeti állapotok; a parancsok későbbi frissítéshez vagy helyreállításhoz maradnak meg.
+> **English counterpart / Angol megfelelő:** [FRONTEND_API_TRAFFIC_PLAN.en.md](FRONTEND_API_TRAFFIC_PLAN.en.md). Current repository/deployment status is documented in [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md). The dated intermediate installation notes below are historical, not new post-merge tasks.
+
+
+
+> **Current repository status — 2026-12-01:** Existing request-correlation work is consolidated into main. This documentation/test-data preparation requires no Oracle deployment or service restart. See [current status](DEPLOYMENT_STATUS.md). Older dated rollout notes below retain their historical scope.
 
 Dátum: 2026-11-18.
 Aktuális állapot: az éles frontendmérés és az Oracle-adatút működik, az üzemeltető minden átadott frissítést alkalmazott. Az alábbi terv a november 18-i megvalósítási előzményt őrzi. [Megvalósítás, fájlok és bevezetés](FRONTEND_TRAFFIC_RECEIVER.md).

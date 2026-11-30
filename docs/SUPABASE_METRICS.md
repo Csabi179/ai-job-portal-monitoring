@@ -1,6 +1,10 @@
 # Supabase metrics on the Oracle monitoring VM
 
-> **Current deployment — 2026-11-19:** The operator confirmed all supplied changes were already applied on Oracle. Monitoring was merged into `main` (`10f43d1`); no reinstallation is required because of that merge. [Current status](DEPLOYMENT_STATUS.md). Earlier rollout entries are historical; commands are retained for future updates or recovery.
+> **English counterpart / Angol megfelelő:** [SUPABASE_METRICS.en.md](SUPABASE_METRICS.en.md). Current repository/deployment status is documented in [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md). The dated intermediate installation notes below are historical, not new post-merge tasks.
+
+
+
+> **Current repository status — 2026-12-01:** Existing request-correlation work is consolidated into main. This documentation/test-data preparation requires no Oracle deployment or service restart. See [current status](DEPLOYMENT_STATUS.md). Older dated rollout notes below retain their historical scope.
 
 > Current rollout note (2026-11-18): the existing Oracle checkout is on main with local modifications. Do not rerun the historical first-deployment pull/recreation commands on that checkout. The current service-comparison changes use pinned git show copies, backups and validation; the file-copy rollout did not require a checkout switch. The feature was subsequently merged into main on November 19; existing installed files do not need to be reapplied because of that merge.
 

@@ -1,5 +1,9 @@
 # MatchWise összehasonlító dashboard · 6. verzió
 
+> **English counterpart / Angol megfelelő:** [SERVICE_COMPARISON_REDESIGN.en.md](SERVICE_COMPARISON_REDESIGN.en.md). Current repository/deployment status is documented in [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md). The dated intermediate installation notes below are historical, not new post-merge tasks.
+
+
+
 > A v6 elrendezés működését a felhasználó visszaigazolta. A mostani v8 a kért két részletszakasz törlését és a mérési feltételek végső javítását tartalmazza. Aktuális telepítés és ellenőrzés: [Dashboard végső audit](DASHBOARD_FINAL_AUDIT.md). A lenti leírás a v6 történeti kialakítását dokumentálja.
 
 Az alapnézet az állapotot, a forgalmat és a terhelést mutatja ebben a sorrendben. A fő nézetben nincs két külön függőleges tengely egy grafikonon. Kék: frontend; narancs: backend; zöld: adatbázis; lila: Oracle. Az elérhetőségi kártyák ettől függetlenül zöld/piros/szürke állapotszíneket használnak.

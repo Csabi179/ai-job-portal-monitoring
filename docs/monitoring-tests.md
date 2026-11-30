@@ -1,5 +1,23 @@
 # Monitoring Verification
 
+## TEST-DOCS-PREPARATION-2026-12-01 — Repository consolidation and offline regression data
+
+The existing request-correlation feature tree at `06d6682` was merged into main
+as `2ae9fcf` without content changes. Documentation and English/Hungarian diagram
+assets were refreshed separately. Five missing historical JSON fixtures were
+restored from `f42a936` and `75c65c4`; test/validator code and production models
+remain unchanged. See [fixture provenance](testing/HISTORICAL_DASHBOARD_FIXTURES.md).
+
+Local verification after restoring those exact data files: **77 tests passed**;
+current dashboard structure/language/correlation checks passed. Both diagram
+editions passed XML/geometry checks and local rendering review. No Python test
+or runtime source was edited to obtain these results.
+
+This entry records local repository work, not an Oracle deployment, new SSH audit,
+Telegram test or application release. Existing November 22–24 screenshots and
+November 30 read-only public checks retain their own evidence boundaries. No new
+production operation or synthetic business request is performed here.
+
 ## TEST-COMPARISON-TIMING-LINES-2026-11-21 — Request chart placement and rendering
 
 **PASS for the operator's English Service Comparison screenshots.** The table
@@ -49,7 +67,7 @@ missing-file rediscovery, restart deduplication, Viewer permissions for the new
 dashboards and separate live Hungarian rendering remain unverified. The observed
 application 503s are not resolved by this monitoring change.
 
-> **Current deployment — 2026-11-19:** The operator confirmed all supplied changes were already applied on Oracle. Monitoring was merged into `main` (`10f43d1`); no reinstallation is required because of that merge. [Current status](DEPLOYMENT_STATUS.md). Earlier rollout entries are historical; commands are retained for future updates or recovery.
+> **Current repository status — 2026-12-01:** Existing request-correlation work is consolidated into main. This documentation/test-data preparation requires no Oracle deployment or service restart. See [current status](DEPLOYMENT_STATUS.md). Older dated rollout notes below retain their historical scope.
 
 ## Current documented state — reviewed November 19, 2026
 

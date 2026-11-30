@@ -1,52 +1,77 @@
-# MatchWise stack and data flow
+# MatchWise monitoring architecture and data flows
 
-**Diagram version:** the draw.io/SVG below shows the earlier twelve-rule baseline. November 18 added a separate Render Metrics API → Python → .prom → Node Exporter flow, a comparison dashboard and three rules; the current permanent count is fifteen. The diagram was not redrawn in this documentation update. See [current implementation status](../SERVICE_COMPARISON_PLAN.md).
+[Hungarian diagram and guide](README.md) · [Documentation index](../README.md)
 
-[Magyar változat](README.md) · [Documentation index](../README.md)
+Reviewed December 1, 2026 against the consolidated repository. This is the
+monitoring architecture, not a trace of every internal application dependency.
+It includes browser telemetry, both Render collection paths, Supabase metrics,
+the 16-rule alerting configuration and authenticated team access.
 
-The editable diagram describes the current monitoring configuration and operator-confirmed deployment. AI integration and frontend-to-backend browser behavior are labelled separately where deployment or end-to-end verification is not established.
+![MatchWise monitoring architecture, English](matchwise-stack.en.svg)
 
-![MatchWise stack and data flow, Hungarian labels](matchwise-stack.svg)
-
-- [Editable draw.io file](matchwise-stack.drawio)
-- [Zoomable SVG](matchwise-stack.svg)
+- [Editable English diagrams.net source](matchwise-stack.en.drawio)
+- [Zoomable English SVG](matchwise-stack.en.svg)
+- [Editable Hungarian source](matchwise-stack.drawio)
+- [Hungarian SVG](matchwise-stack.svg)
 
 ## Components and deployment locations
 
-- **Vercel:** React frontend at https://www.matchwise.tech/.
-- **Render:** team Node.js/Express backend and Pino stdout logs exposed through Render Logs API. Main auto-deployment was reported by the operator; a precise deployed commit requires separate checking.
-- **Supabase:** managed PostgreSQL, Auth, PostgREST and Metrics API.
-- **Cloudinary:** CV file storage in the November 15 backend source archives; account configuration is separate from Oracle monitoring.
-- **Cloudflare Workers AI:** gpt-oss-20b profile extraction in the supplied feature branch; variables preconfigured on Render, merge/deployment not verified.
-- **Oracle Docker Compose:** six base monitoring services (Prometheus, Grafana, Node Exporter, Blackbox Exporter, Loki, Alloy), plus Caddy in the public profile.
-- **Oracle systemd/files:** collector and rotation timers; deduplicated JSONL, private SQLite/cursor, heartbeat textfile and secrets outside Git.
-- **Persistent volumes:** Prometheus, Grafana, Loki, Alloy and Caddy certificate/runtime state.
-- **Telegram:** English notifications to the team group, selected through private environment settings.
-- **GitHub:** source/version history; monitoring changes reach Oracle through git pull and service-specific application.
+The React frontend is hosted on Vercel and runs in users' browsers. Its shared
+HTTP helper measures fetch until response headers and reads the backend request
+ID. The Express backend and Pino logs run on Render. Supabase supplies application
+data and its separate privileged Metrics API.
+
+Oracle runs six base Compose services—Prometheus, Grafana, Node Exporter, Blackbox
+Exporter, Loki and Alloy—plus Caddy in the public profile. Python collectors and
+the browser receiver are systemd services, not extra application containers.
+Private environment/state files and persistent volumes stay outside Git.
 
 ## Main flows
 
-1. Linux → Node Exporter → Prometheus → Grafana.
-2. Blackbox probes backend /api/health every 30 minutes, frontend and local Loki/Alloy health every 60 seconds; Prometheus stores results.
-3. Supabase Metrics API → Prometheus every 60 seconds.
-4. Pino → Render Logs API → Python collector → JSONL → Alloy → Loki → Grafana.
-5. Collector success → heartbeat textfile → Node Exporter → Prometheus → Grafana Alerting.
-6. Grafana Alerting → Telegram Bot API → team group; 12 rules, collector and Node Exporter individually evidenced.
-7. Team browser → HTTPS Caddy → local Grafana login and Viewer permissions; no SSH access is granted.
-8. Feature-branch CV flow: backend → Cloudinary download → text extraction → Cloudflare AI → Supabase profile save; production state remains unverified.
+1. Browser reports every 60s → Caddy HTTPS telemetry path → local receiver.
+2. Receiver aggregate metrics → Prometheus; v2 request journal → Alloy → Loki.
+3. Render Pino → Logs API → Python collector → deduplicated JSONL → Alloy → Loki.
+   Backend log time uses the original Render event timestamp; frontend journal
+   ingestion time is distinct from its stored browser request timestamps.
+4. Render Metrics API → Python resource collector → atomic .prom → Node Exporter
+   → Prometheus. Node Exporter also exposes Oracle host metrics/collector heartbeat.
+5. Backend/frontend/local HTTP probes through Blackbox, normal exporter scrapes
+   and Supabase metric scrapes run every 60s in the committed configuration.
+6. PromQL/LogQL → Grafana dashboards and 16 permanent alert rules → Telegram
+   team group. Notification evidence remains specific to tested rules.
+7. Team/operator browser → Caddy → Grafana login and actual account permissions.
+   Monitoring configuration updates are reviewed/manual; merging Git history
+   does not automatically deploy to Oracle.
 
-## Access and interpretation
+Grafana joins frontend `request_id` to backend `reqId` without turning IDs into
+Prometheus/Loki ingestion labels. Both durations in the matched-request chart
+share browser start time. The separate Average/P95 operational graph continues
+to summarize different observed populations and uses log time.
 
-Only Caddy TCP 80/443 is published for web access. Grafana 3000 and monitoring management endpoints remain on loopback. Caddy's admin API is 127.0.0.1:2019. Users and ACLs live in the Grafana database, not dashboard JSON. Viewer dashboard visibility is not datasource-level isolation.
+## Access and limits
 
-Blue denotes application APIs, teal metrics, gold logs, red notifications, grey access/versioning, and dashed purple an unverified/future integration. Arrows represent labelled data or request/response flow; Prometheus and the collector initiate pulls. The diagram no longer describes nine active rules or SSH-only Grafana access. The frontend integration label is a verification boundary, not a claim that current authentication is simulated.
+Both production origins are allowed explicitly: `https://matchwise.tech` and
+`https://www.matchwise.tech`. Internal management endpoints remain loopback-only;
+public web access is through Caddy TCP 80/443. Users and ACLs are persisted in
+Grafana's database. Dashboard visibility is not datasource-level isolation.
 
-A successful health check is not a full business test. Collector success, Loki health and actual event delivery differ. The current 15 rules do not independently cover the entire public Caddy/DNS/TLS path or complete VM failure. See the [monitoring plan](../monitoring-plan.en.md) and [test log](../monitoring-tests.md).
+Browser details are bounded to 64 per batch and 1000 log lines per query side.
+Reports are untrusted; missing observations are not zero traffic. No Vercel host
+CPU/RAM, browser Web Vitals or internal AI-provider spans are collected. Supabase
+transactions are not backend HTTP counts. API health probes are not complete
+business tests, and a VM cannot reliably report its own total loss.
 
-## Editing and validation
+## Editing and verification
 
-Open matchwise-stack.drawio in diagrams.net using File → Open From → Device. The Python-standard-library generator build_stack_diagram.py produces both editable XML and SVG; rerunning it overwrites manual generated-file edits.
+The `.drawio` files are the editable documentation sources; open them in
+diagrams.net. The corresponding SVGs are presentation exports. Both editions
+were parsed for XML structure, unique IDs, parent containment and orthogonal
+paths, then rendered locally for visual review. No runtime configuration or
+authenticated production dashboard was changed to create them.
 
-The November 16 refresh retains the original layout and updates rule count, Caddy/team access, Telegram destination and the identified feature-branch dependencies. Generator checks cover XML parsing, unique IDs, containment and orthogonal paths. These checks are separate from native diagrams.net editing and live deployment verification.
-
-The regenerated SVG was rendered to PNG and visually inspected during this refresh. Native diagrams.net editing and a new live infrastructure audit were not performed.
+`build_stack_diagram.py` is retained unchanged as the **legacy November baseline
+generator**. It does not describe the refreshed diagram and would overwrite the
+Hungarian assets with the old model; do not use it to regenerate these current
+presentation assets. Editing that program is outside this documentation-only
+request. Older screenshots and test results retain their dated scope in the
+[evidence log](../monitoring-tests.md).

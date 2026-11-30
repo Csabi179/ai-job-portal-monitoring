@@ -1,6 +1,6 @@
 # MatchWise – riasztási terv és Oracle-frissítési eljárás
 
-> **Aktuális telepítési állapot — 2026-11-19:** Az üzemeltető minden átadott módosítást már alkalmazott az Oracle-on. A monitoringág bekerült a `main` ágba (`10f43d1`); emiatt nincs újratelepítési feladat. [Aktuális állapot](DEPLOYMENT_STATUS.md). A korábbi bevezetési bejegyzések történeti állapotok; a parancsok későbbi frissítéshez vagy helyreállításhoz maradnak meg.
+> **Current repository status — 2026-12-01:** Existing request-correlation work is consolidated into main. This documentation/test-data preparation requires no Oracle deployment or service restart. See [current status](DEPLOYMENT_STATUS.md). Older dated rollout notes below retain their historical scope.
 
 [English version](alerting-plan.en.md) · [Dokumentációjegyzék](README.md)
 
@@ -26,7 +26,7 @@ Kiesési és megfigyelési riasztások mellett három új backendjelzés aktív.
 | Frontend Monitoring Data Missing / matchwise_frontend_probe_missing | Módosítás | 3 perces frissesség és scrape-hiba |
 | Render Log Collector Stale / matchwise_render_collector_stale | Módosítás | Heartbeat és textfile-feldolgozás; Node Exporter elérhetőségével feltételesen |
 
-A kiindulási backend- és frontendszabály két legutóbbi sikertelen próbát követelt; a backend akár további fél órát várt. A korábbi frissítés 100 másodperces timeoutot és 30 perces intervallumot használt. A most előkészített változat percenként, 10 másodperces timeouttal mér, 2 perces pending mellett. Emiatt a 10 másodpercnél hosszabb hidegindítás már sikertelen próbát eredményezhet.
+A kiindulási backend- és frontendszabály két legutóbbi sikertelen próbát követelt; a backend akár további fél órát várt. A korábbi frissítés 100 másodperces timeoutot és 30 perces intervallumot használt. A már alkalmazott változat percenként, 10 másodperces timeouttal mér, 2 perces pending mellett. Emiatt a 10 másodpercnél hosszabb hidegindítás már sikertelen próbát eredményezhet.
 
 A kivett három UID explicit `deleteRules` bejegyzésben szerepel: önmagában a fájl eltávolítása nem törölné a Grafanában tárolt szabályt. A korábbi kiesési/monitoring-készlet **12 szabály**, az új hárommal együtt **15 állandó szabály**; minden csoport értékelése **1 perc**.
 

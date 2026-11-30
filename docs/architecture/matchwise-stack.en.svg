@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1760" viewBox="0 0 2400 1760">
+<rect width="100%" height="100%" fill="white"/>
+<defs>
+<marker id="arrow-64748b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#64748b"/></marker>
+<marker id="arrow-8056b3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#8056b3"/></marker>
+<marker id="arrow-2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#2563eb"/></marker>
+<marker id="arrow-0f766e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/></marker>
+<marker id="arrow-b7791f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#b7791f"/></marker>
+<marker id="arrow-c24145" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#c24145"/></marker>
+</defs>
+<rect x="500" y="100" width="1850" height="1250" rx="14" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="520" y="134" font-family="Arial, sans-serif" font-size="21" fill="#475569" text-anchor="start" font-weight="700"><tspan x="520" dy="0">ORACLE CLOUD VM · monitoring</tspan></text>
+<polyline points="450,260 550,260" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="450,260 550,260" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-2563eb)"/>
+<polyline points="930,260 1000,260" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="930,260 1000,260" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-2563eb)"/>
+<polyline points="1220,350 1220,460" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="1220,350 1220,460" fill="none" stroke="#b7791f" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-b7791f)"/>
+<polyline points="1440,300 1465,300 1465,835 1500,835" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="1440,300 1465,300 1465,835 1500,835" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-0f766e)"/>
+<polyline points="450,550 550,550" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="450,550 550,550" fill="none" stroke="#b7791f" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-b7791f)"/>
+<polyline points="930,550 1000,550" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="930,550 1000,550" fill="none" stroke="#b7791f" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-b7791f)"/>
+<polyline points="1440,550 1500,550" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="1440,550 1500,550" fill="none" stroke="#b7791f" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-b7791f)"/>
+<polyline points="450,850 550,850" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="450,850 550,850" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-0f766e)"/>
+<polyline points="930,850 1000,850" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="930,850 1000,850" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-0f766e)"/>
+<polyline points="1440,880 1500,880" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="1440,880 1500,880" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-0f766e)"/>
+<polyline points="930,1140 960,1140 960,1020 1560,1020 1560,940" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="930,1140 960,1140 960,1020 1560,1020 1560,940" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-0f766e)"/>
+<polyline points="450,1170 480,1170 480,1310 1470,1310 1470,930 1500,930" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="450,1170 480,1170 480,1310 1470,1310 1470,930 1500,930" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-0f766e)"/>
+<polyline points="1880,850 2000,850" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="1880,850 2000,850" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-0f766e)" marker-start="url(#arrow-0f766e)"/>
+<polyline points="1690,640 1690,690 2150,690 2150,760" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="1690,640 1690,690 2150,690 2150,760" fill="none" stroke="#b7791f" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-b7791f)" marker-start="url(#arrow-b7791f)"/>
+<polyline points="740,1430 740,1390 465,1390 465,320 550,320" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="740,1430 740,1390 465,1390 465,320 550,320" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-64748b)"/>
+<polyline points="930,310 970,310 970,390 1930,390 1930,790 2000,790" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="930,310 970,310 970,390 1930,390 1930,790 2000,790" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-64748b)" marker-start="url(#arrow-64748b)"/>
+<polyline points="2150,980 2370,980 2370,1390 2150,1390 2150,1430" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="2150,980 2370,980 2370,1390 2150,1390 2150,1430" fill="none" stroke="#c24145" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-c24145)"/>
+<polyline points="450,1515 490,1515 490,1300 500,1300" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="450,1515 490,1515 490,1300 500,1300" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-64748b)"/>
+<polyline points="50,1660 110,1660" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="50,1660 110,1660" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-2563eb)"/>
+<polyline points="650,1660 710,1660" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="650,1660 710,1660" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-0f766e)"/>
+<polyline points="1200,1660 1260,1660" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="1200,1660 1260,1660" fill="none" stroke="#b7791f" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-b7791f)"/>
+<polyline points="1800,1660 1860,1660" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="1800,1660 1860,1660" fill="none" stroke="#c24145" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-c24145)"/>
+<rect x="50" y="170" width="400" height="180" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+<text x="250.0" y="225.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="250.0" dy="0">BROWSER · React application</tspan></text>
+<text x="250.0" y="259.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="250.0" dy="0">API calls + response Request ID</tspan><tspan x="250.0" dy="24.5">Reports approximately every 60s</tspan><tspan x="250.0" dy="24.5">Fetch duration ends at headers</tspan></text>
+<rect x="550" y="170" width="380" height="180" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+<text x="740.0" y="225.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="740.0" dy="0">Caddy · public HTTPS</tspan></text>
+<text x="740.0" y="259.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="740.0" dy="0">grafana-r0cecq.duckdns.org</tspan><tspan x="740.0" dy="24.5">TCP 80/443; local upstreams</tspan><tspan x="740.0" dy="24.5">Grafana + telemetry path</tspan></text>
+<rect x="1000" y="170" width="440" height="180" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+<text x="1220.0" y="225.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="1220.0" dy="0">Browser telemetry receiver</tspan></text>
+<text x="1220.0" y="259.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="1220.0" dy="0">Python/systemd · 127.0.0.1:9121</tspan><tspan x="1220.0" dy="24.5">Aggregates + bounded v2 details</tspan><tspan x="1220.0" dy="24.5">No user bodies or credentials</tspan></text>
+<rect x="2000" y="170" width="300" height="180" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+<text x="2150.0" y="225.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="2150.0" dy="0">Production origins</tspan></text>
+<text x="2150.0" y="259.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="2150.0" dy="0">matchwise.tech</tspan><tspan x="2150.0" dy="24.5">www.matchwise.tech</tspan><tspan x="2150.0" dy="24.5">Both explicitly allowed</tspan></text>
+<rect x="50" y="460" width="400" height="180" rx="12" fill="#ffffff" stroke="#b7791f" stroke-width="2" />
+<text x="250.0" y="515.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="250.0" dy="0">RENDER · Logs API</tspan></text>
+<text x="250.0" y="549.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="250.0" dy="0">Express / Pino http_request</tspan><tspan x="250.0" dy="24.5">reqId, method, status, duration</tspan><tspan x="250.0" dy="24.5">Optional backend errorCode</tspan></text>
+<rect x="550" y="460" width="380" height="180" rx="12" fill="#ffffff" stroke="#b7791f" stroke-width="2" />
+<text x="740.0" y="515.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="740.0" dy="0">Log collector</tspan></text>
+<text x="740.0" y="549.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="740.0" dy="0">Python/systemd · about 60s</tspan><tspan x="740.0" dy="24.5">Allowlist + dedup + cursor</tspan><tspan x="740.0" dy="24.5">Preserves Render event time</tspan></text>
+<rect x="1000" y="460" width="440" height="180" rx="12" fill="#ffffff" stroke="#b7791f" stroke-width="2" />
+<text x="1220.0" y="515.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="1220.0" dy="0">JSONL + Grafana Alloy</tspan></text>
+<text x="1220.0" y="549.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="1220.0" dy="0">Backend + browser request journals</tspan><tspan x="1220.0" dy="24.5">Bounded files; read-only input</tspan><tspan x="1220.0" dy="24.5">Request IDs stay in records</tspan></text>
+<rect x="1500" y="460" width="380" height="180" rx="12" fill="#ffffff" stroke="#b7791f" stroke-width="2" />
+<text x="1690.0" y="515.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="1690.0" dy="0">Loki</tspan></text>
+<text x="1690.0" y="549.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="1690.0" dy="0">Backend / frontend log streams</tspan><tspan x="1690.0" dy="24.5">LogQL + per-request correlation</tspan><tspan x="1690.0" dy="24.5">No per-ID ingestion labels</tspan></text>
+<rect x="50" y="760" width="400" height="180" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+<text x="250.0" y="828.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="250.0" dy="0">RENDER · Metrics API</tspan></text>
+<text x="250.0" y="862.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="250.0" dy="0">Backend CPU / memory</tspan><tspan x="250.0" dy="24.5">Provider resource measurements</tspan></text>
+<rect x="550" y="760" width="380" height="180" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+<text x="740.0" y="815.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="740.0" dy="0">Resource collector</tspan></text>
+<text x="740.0" y="849.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="740.0" dy="0">Python/systemd · about 60s</tspan><tspan x="740.0" dy="24.5">Atomic .prom textfile output</tspan><tspan x="740.0" dy="24.5">Separate from HTTP logs</tspan></text>
+<rect x="1000" y="760" width="440" height="180" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+<text x="1220.0" y="828.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="1220.0" dy="0">Node Exporter</tspan></text>
+<text x="1220.0" y="862.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="1220.0" dy="0">Oracle CPU / RAM / disk / network</tspan><tspan x="1220.0" dy="24.5">Collector textfiles + heartbeat</tspan></text>
+<rect x="1500" y="760" width="380" height="180" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+<text x="1690.0" y="815.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="1690.0" dy="0">Prometheus</tspan></text>
+<text x="1690.0" y="849.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="1690.0" dy="0">Normal scrapes: 60s</tspan><tspan x="1690.0" dy="24.5">7 days or 2 GB retention</tspan><tspan x="1690.0" dy="24.5">Aggregate metrics; no UUID labels</tspan></text>
+<rect x="2000" y="760" width="300" height="220" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+<text x="2150.0" y="823.5" font-family="Arial, sans-serif" font-size="23" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="2150.0" dy="0">Grafana</tspan></text>
+<text x="2150.0" y="857.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="2150.0" dy="0">Unified / Comparison</tspan><tspan x="2150.0" dy="24.5">English + HU dashboards</tspan><tspan x="2150.0" dy="24.5">16 permanent alert rules</tspan><tspan x="2150.0" dy="24.5">Evaluation: 1 minute</tspan></text>
+<rect x="50" y="1080" width="400" height="180" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+<text x="250.0" y="1148.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="250.0" dy="0">SUPABASE · Metrics API</tspan></text>
+<text x="250.0" y="1182.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="250.0" dy="0">PostgreSQL / PostgREST / host</tspan><tspan x="250.0" dy="24.5">Telemetry and DB health differ</tspan></text>
+<rect x="550" y="1080" width="380" height="180" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+<text x="740.0" y="1135.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="740.0" dy="0">Blackbox Exporter</tspan></text>
+<text x="740.0" y="1169.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="740.0" dy="0">Backend + frontend + local health</tspan><tspan x="740.0" dy="24.5">HTTP probes: 60s</tspan><tspan x="740.0" dy="24.5">Probe success is not a full app test</tspan></text>
+<rect x="1000" y="1080" width="440" height="180" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+<text x="1220.0" y="1135.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="1220.0" dy="0">Private state and storage</tspan></text>
+<text x="1220.0" y="1169.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="1220.0" dy="0">Grafana / Prometheus / Loki volumes</tspan><tspan x="1220.0" dy="24.5">Journal, cursor and dedup state</tspan><tspan x="1220.0" dy="24.5">Secrets stay outside Git</tspan></text>
+<rect x="1500" y="1080" width="800" height="180" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+<text x="1900.0" y="1135.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="1900.0" dy="0">Coverage and interpretation limits</tspan></text>
+<text x="1900.0" y="1169.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="1900.0" dy="0">No Vercel host CPU/RAM, Web Vitals or internal AI spans</tspan><tspan x="1900.0" dy="24.5">Details: 64 per browser batch; 1000 log lines per query side</tspan><tspan x="1900.0" dy="24.5">Missing observations are not zero; browser reports are untrusted</tspan></text>
+<rect x="50" y="1430" width="400" height="170" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+<text x="250.0" y="1493.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="250.0" dy="0">GITHUB</tspan></text>
+<text x="250.0" y="1527.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="250.0" dy="0">Reviewed source + documentation</tspan><tspan x="250.0" dy="24.5">No automatic monitoring deployment</tspan></text>
+<rect x="550" y="1430" width="380" height="170" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+<text x="740.0" y="1493.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="740.0" dy="0">TEAM / OPERATOR</tspan></text>
+<text x="740.0" y="1527.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="740.0" dy="0">HTTPS + Grafana login</tspan><tspan x="740.0" dy="24.5">Verify actual account permissions</tspan></text>
+<rect x="2000" y="1430" width="300" height="170" rx="12" fill="#ffffff" stroke="#c24145" stroke-width="2" />
+<text x="2150.0" y="1480.5" font-family="Arial, sans-serif" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700"><tspan x="2150.0" dy="0">TELEGRAM</tspan></text>
+<text x="2150.0" y="1514.5" font-family="Arial, sans-serif" font-size="17.5" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="2150.0" dy="0">Team group</tspan><tspan x="2150.0" dy="24.5">Firing / Resolved</tspan><tspan x="2150.0" dy="24.5">Test evidence is per rule</tspan></text>
+<rect x="470.9" y="218" width="58.2" height="28.799999999999997" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="500" y="235" font-family="Arial, sans-serif" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="400"><tspan x="500" dy="0">HTTPS</tspan></text>
+<rect x="940.32" y="218" width="49.36" height="28.799999999999997" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="965" y="235" font-family="Arial, sans-serif" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="400"><tspan x="965" dy="0">POST</tspan></text>
+<rect x="1133.44" y="398" width="173.12" height="28.799999999999997" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="1220" y="415" font-family="Arial, sans-serif" font-size="17" fill="#b7791f" text-anchor="middle" font-weight="400"><tspan x="1220" dy="0">v2 details / JSONL</tspan></text>
+<rect x="470.9" y="508" width="58.2" height="28.799999999999997" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="500" y="525" font-family="Arial, sans-serif" font-size="17" fill="#b7791f" text-anchor="middle" font-weight="400"><tspan x="500" dy="0">HTTPS</tspan></text>
+<rect x="935.9" y="508" width="58.2" height="28.799999999999997" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="965" y="525" font-family="Arial, sans-serif" font-size="17" fill="#b7791f" text-anchor="middle" font-weight="400"><tspan x="965" dy="0">JSONL</tspan></text>
+<rect x="1445.32" y="508" width="49.36" height="28.799999999999997" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="1470" y="525" font-family="Arial, sans-serif" font-size="17" fill="#b7791f" text-anchor="middle" font-weight="400"><tspan x="1470" dy="0">push</tspan></text>
+<rect x="470.9" y="808" width="58.2" height="28.799999999999997" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="500" y="825" font-family="Arial, sans-serif" font-size="17" fill="#0f766e" text-anchor="middle" font-weight="400"><tspan x="500" dy="0">HTTPS</tspan></text>
+<rect x="935.9" y="808" width="58.2" height="28.799999999999997" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="965" y="825" font-family="Arial, sans-serif" font-size="17" fill="#0f766e" text-anchor="middle" font-weight="400"><tspan x="965" dy="0">.prom</tspan></text>
+<rect x="1119.02" y="1003" width="181.96" height="28.799999999999997" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="1210" y="1020" font-family="Arial, sans-serif" font-size="17" fill="#0f766e" text-anchor="middle" font-weight="400"><tspan x="1210" dy="0">probe metrics / 60s</tspan></text>
+<rect x="1110.18" y="1293" width="199.64000000000001" height="28.799999999999997" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="1210" y="1310" font-family="Arial, sans-serif" font-size="17" fill="#0f766e" text-anchor="middle" font-weight="400"><tspan x="1210" dy="0">Supabase scrape / 60s</tspan></text>
+<rect x="1906.48" y="808" width="67.03999999999999" height="28.799999999999997" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="1940" y="825" font-family="Arial, sans-serif" font-size="17" fill="#0f766e" text-anchor="middle" font-weight="400"><tspan x="1940" dy="0">PromQL</tspan></text>
+<rect x="1890.9" y="673" width="58.2" height="28.799999999999997" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="1920" y="690" font-family="Arial, sans-serif" font-size="17" fill="#b7791f" text-anchor="middle" font-weight="400"><tspan x="1920" dy="0">LogQL</tspan></text>
+<rect x="1670.18" y="373" width="199.64000000000001" height="28.799999999999997" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="1770" y="390" font-family="Arial, sans-serif" font-size="17" fill="#64748b" text-anchor="middle" font-weight="400"><tspan x="1770" dy="0">Grafana HTTPS / login</tspan></text>
+<rect x="2050.18" y="1373" width="199.64000000000001" height="28.799999999999997" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="2150" y="1390" font-family="Arial, sans-serif" font-size="17" fill="#c24145" text-anchor="middle" font-weight="400"><tspan x="2150" dy="0">Bot API notifications</tspan></text>
+<text x="50" y="43" font-family="Arial, sans-serif" font-size="30" fill="#0f172a" text-anchor="start" font-weight="400"><tspan x="50" dy="0">MATCHWISE · MONITORING ARCHITECTURE &amp; DATA FLOWS</tspan></text>
+<text x="50" y="80" font-family="Arial, sans-serif" font-size="18" fill="#475569" text-anchor="start" font-weight="400"><tspan x="50" dy="0">Reviewed December 1, 2026 · Repository configuration and dated operator evidence · Documentation only</tspan></text>
+<text x="1220" y="1460" font-family="Arial, sans-serif" font-size="18" fill="#475569" text-anchor="middle" font-weight="400"><tspan x="1220" dy="0">Paired chart: request_id = reqId</tspan><tspan x="1220" dy="25.2">Both durations use browser start time</tspan><tspan x="1220" dy="25.2">Separate Average/P95 trend stays independent</tspan></text>
+<text x="125" y="1666" font-family="Arial, sans-serif" font-size="18" fill="#475569" text-anchor="start" font-weight="400"><tspan x="125" dy="0">Browser telemetry</tspan></text>
+<text x="725" y="1666" font-family="Arial, sans-serif" font-size="18" fill="#475569" text-anchor="start" font-weight="400"><tspan x="725" dy="0">Metrics / probes</tspan></text>
+<text x="1275" y="1666" font-family="Arial, sans-serif" font-size="18" fill="#475569" text-anchor="start" font-weight="400"><tspan x="1275" dy="0">Logs / request details</tspan></text>
+<text x="1875" y="1666" font-family="Arial, sans-serif" font-size="18" fill="#475569" text-anchor="start" font-weight="400"><tspan x="1875" dy="0">Notifications</tspan></text>
+<text x="50" y="1715" font-family="Arial, sans-serif" font-size="18" fill="#475569" text-anchor="start" font-weight="400"><tspan x="50" dy="0">Grey: authenticated access / manual configuration. Application dependencies outside monitoring (e.g. AI providers) are not traced here.</tspan></text>
+</svg>

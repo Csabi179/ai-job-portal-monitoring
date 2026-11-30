@@ -1,10 +1,10 @@
 # MatchWise – alerting plan and Oracle deployment procedure
 
-> **Current deployment — 2026-11-19:** The operator confirmed all supplied changes were already applied on Oracle. Monitoring was merged into `main` (`10f43d1`); no reinstallation is required because of that merge. [Current status](DEPLOYMENT_STATUS.md). Earlier rollout entries are historical; commands are retained for future updates or recovery.
+> **Current repository status — 2026-12-01:** Existing request-correlation work is consolidated into main. This documentation/test-data preparation requires no Oracle deployment or service restart. See [current status](DEPLOYMENT_STATUS.md). Older dated rollout notes below retain their historical scope.
 
 [Magyar változat](alerting-plan.md) · [Documentation index](README.md)
 
-**Current documented state (November 18, 2026):** 15 permanent rules: 12 outage/monitoring rules plus three backend resource/security signals. Render CPU/RAM collection and the Service Comparison dashboard are deployed. Screenshots prove synthetic Firing/Resolved Telegram delivery for all three new rules; the operator confirmed cleanup and a real ten-failed-login test. Earlier collector/Node Exporter delivery evidence remains; the other ten original rules have not been fully tested live. See [test records](monitoring-tests.md).
+**Current repository state (December 1, 2026):** 16 permanent rules: 12 outage/monitoring rules plus four backend resource/HTTP signals, including the later 404-burst rule. Render CPU/RAM collection and the Service Comparison dashboard are deployed. Screenshots prove synthetic Firing/Resolved Telegram delivery for all three new rules; the operator confirmed cleanup and a real ten-failed-login test. Earlier collector/Node Exporter delivery evidence remains; the other ten original rules have not been fully tested live. See [test records](monitoring-tests.md).
 
 Exact commands for the original 12 rules: [English](alert-rule-tests.en.md) · [Hungarian](alert-rule-tests.md).
 
@@ -28,7 +28,7 @@ Outage and monitoring alerts are joined by three backend signals. High Render CP
 
 The original backend/frontend rules required the latest two probes to fail; this could add another 30 minutes for the backend. The earlier replacement used a 100-second timeout and thirty-minute interval. The applied update probes every minute with a ten-second timeout and two minutes pending. A cold start longer than ten seconds can therefore fail a probe.
 
-The three removed UIDs appear explicitly under `deleteRules`: deleting a provisioning file alone would not delete the stored rule. The earlier outage/monitoring set contains **12 rules**; with the three additions there are **15 permanent rules**, evaluated **every minute**.
+The three removed UIDs appear explicitly under `deleteRules`: deleting a provisioning file alone would not delete the stored rule. The earlier outage/monitoring set contains **12 rules**; with the later 404-burst addition there are **16 permanent rules**, evaluated **every minute**.
 
 ## Three new rules added November 18
 
@@ -40,7 +40,7 @@ The three removed UIDs appear explicitly under `deleteRules`: deleting a provisi
 
 The two-minute pending period does not require new failures: earlier events still count while they remain in the five-minute window. One minute is the evaluation frequency. See [timing examples, telemetry gates and KeepLast](SERVICE_COMPARISON_ALERTS.md). New log rules combine a Loki A query, a Prometheus D gate and Grafana B/E/F/C expressions; they differ from the simpler PromQL chain of the original twelve rules below.
 
-[Test and cleanup](SERVICE_COMPARISON_ALERT_TEST.md). Later original deployment and rollback examples concern the earlier outage bundle; the current permanent count is fifteen.
+[Test and cleanup](SERVICE_COMPARISON_ALERT_TEST.md). Later original deployment and rollback examples concern the earlier outage bundle; the current permanent count is sixteen; the three-rule test below retains its original scope.
 
 ## Exact conditions and delays of the original twelve rules
 

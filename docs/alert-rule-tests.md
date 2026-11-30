@@ -1,6 +1,6 @@
 # A 12 Grafana-riasztás kézi tesztelése
 
-> **Aktuális telepítési állapot — 2026-11-19:** Az üzemeltető minden átadott módosítást már alkalmazott az Oracle-on. A monitoringág bekerült a `main` ágba (`10f43d1`); emiatt nincs újratelepítési feladat. [Aktuális állapot](DEPLOYMENT_STATUS.md). A korábbi bevezetési bejegyzések történeti állapotok; a parancsok későbbi frissítéshez vagy helyreállításhoz maradnak meg.
+> **Current repository status — 2026-12-01:** Existing request-correlation work is consolidated into main. This documentation/test-data preparation requires no Oracle deployment or service restart. See [current status](DEPLOYMENT_STATUS.md). Older dated rollout notes below retain their historical scope.
 
 **Hatókör:** ez az eredeti 12 szabály tesztleírása. A jelenlegi készlet 15 állandó szabály; az új három külön [tesztleírásban](SERVICE_COMPARISON_ALERT_TEST.md) és [tesztnaplóban](monitoring-tests.md#test-20-synthetic-security-alert-cycle) szerepel.
 

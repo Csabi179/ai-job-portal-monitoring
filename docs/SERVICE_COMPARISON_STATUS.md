@@ -1,6 +1,10 @@
 # Forgalmi összehasonlítás – aktuális állapot
 
-> **Aktuális telepítési állapot — 2026-11-19:** Az üzemeltető minden átadott módosítást már alkalmazott az Oracle-on. A monitoringág bekerült a `main` ágba (`10f43d1`); emiatt nincs újratelepítési feladat. [Aktuális állapot](DEPLOYMENT_STATUS.md). A korábbi bevezetési bejegyzések történeti állapotok; a parancsok későbbi frissítéshez vagy helyreállításhoz maradnak meg.
+> **English counterpart / Angol megfelelő:** [SERVICE_COMPARISON_STATUS.en.md](SERVICE_COMPARISON_STATUS.en.md). Current repository/deployment status is documented in [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md). The dated intermediate installation notes below are historical, not new post-merge tasks.
+
+
+
+> **Current repository status — 2026-12-01:** Existing request-correlation work is consolidated into main. This documentation/test-data preparation requires no Oracle deployment or service restart. See [current status](DEPLOYMENT_STATUS.md). Older dated rollout notes below retain their historical scope.
 
 Frissítve: 2026-11-19. **Az éles frontend → Oracle → Prometheus → Grafana adatút működése igazolt.**
 

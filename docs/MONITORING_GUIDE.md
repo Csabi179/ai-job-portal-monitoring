@@ -1,13 +1,13 @@
 # MatchWise Monitoring — Architecture and Operations Guide
 
-> **Current deployment — 2026-11-19:** The operator confirmed all supplied changes were already applied on Oracle. Monitoring was merged into `main` (`10f43d1`); no reinstallation is required because of that merge. [Current status](DEPLOYMENT_STATUS.md). Earlier rollout entries are historical; commands are retained for future updates or recovery.
+> **Current repository status — 2026-12-01:** Existing request-correlation work is consolidated into main. This documentation/test-data preparation requires no Oracle deployment or service restart. See [current status](DEPLOYMENT_STATUS.md). Older dated rollout notes below retain their historical scope.
 
 [Documentation index](README.md) · [English monitoring plan](monitoring-plan.en.md) · [English alerting plan](alerting-plan.en.md)
 
 
 
-> **Status:** Updated November 18, 2026 against repository configuration and operator evidence; updated from repository configuration and operator-supplied evidence; no direct assistant SSH audit.
-> **Main dashboard:** **MatchWise | Unified Monitoring** (Grafana UID: **matchwise-unified-overview**).  
+> **Status:** Reviewed December 1, 2026 against the consolidated repository and dated operator evidence; no new SSH audit or deployment.
+> **Main dashboard:** **MatchWise | Unified Monitoring** (English Grafana UID: **matchwise-unified-overview-en**).
 > **Scope:** Oracle Cloud monitoring VM, independently deployed Render backend, Vercel frontend, Supabase, and backend HTTP logs.
 
 ## 1. System architecture
@@ -34,6 +34,17 @@ A fourth path watches the log collection process:
 
 **systemd successful collector run → Node Exporter textfile → Prometheus → Grafana alerting → Telegram.**
 
+Additional implemented paths are Render Metrics API → Python collector → .prom →
+Node Exporter → Prometheus, and browser aggregates → Caddy HTTPS → receiver →
+Prometheus. Request details take receiver JSONL → Alloy → Loki. Grafana joins
+frontend request_id to backend reqId; no request IDs become ingestion labels.
+Both production origins are allowed explicitly. Reports are batched every 60s;
+the matched detail query is bounded to 1000 log lines per side and the browser
+to 64 details per batch. See [request correlation](REQUEST_CORRELATION.md).
+
+
+
+
 Internal monitoring endpoints remain on loopback. The deployed team URL is **https://grafana-r0cecq.duckdns.org/** through Caddy, with Grafana login and secure cookies. The shared Viewer account has dashboard access only to Unified Monitoring and no Grafana Admin rights. Users/ACLs live in Grafana's persistent database and are not configured by the dashboard JSON. Dashboard visibility does not isolate datasource-query access. SSH is retained for the operator, not granted to teammates. See the [HTTPS runbook](GRAFANA_HTTPS_ACCESS.en.md) and [TEST-14](monitoring-tests.md#test-14-https-viewer-access).
 
 ## 2. Data sources, collection rates and limits
@@ -42,7 +53,7 @@ Internal monitoring endpoints remain on loopback. The deployed team URL is **htt
 | --- | --- | --- | --- |
 | Oracle CPU, RAM, disk, I/O, network, load, uptime | Node Exporter metrics (job=node_exporter) | Prometheus every 60 seconds | VM-level, not Render/Vercel host resources |
 | Monitoring service health | Prometheus up and local Blackbox probe | Every 60 seconds | Shows exporter/probe health |
-| Render backend availability | blackbox_render_backend / matchwise_backend | Every 30 minutes | The Render Free service may sleep; cold starts can dominate probe duration |
+| Render backend availability | blackbox_render_backend / matchwise_backend | Every 60 seconds | The Render Free service may sleep; cold starts can dominate probe duration |
 | Vercel frontend availability | blackbox_vercel_frontend / matchwise_frontend | Every 60 seconds | Verifies the deployed HTTP endpoint, not browser execution or JavaScript errors |
 | HTTP request logs | Loki: job=matchwise_backend_render_api | Collector approximately every minute | Only approved Pino http_request fields; not an application metrics endpoint |
 | Supabase PostgreSQL/Metrics API | up and pg_up plus database/host metrics | Every 60 seconds | Current project uvopvarvelpabhmrqaaw; see SUPABASE_METRICS.md |
@@ -52,7 +63,7 @@ Prometheus configuration: **prometheus/prometheus.yml**; HTTP probe modules: **b
 
 **Important interpretation:** A Blackbox probe measures an end-to-end HTTP request including Render cold-start delay. The Pino responseTimeMs field measures server-side request processing and does **not** include the entire client-to-server round trip. A successful Render HTTP probe is the **latest sampled probe**, not a guarantee of continuous availability between one-minute checks.
 
-**Resource update:** Render CPU/RAM is collected by the separate [resource collector](RENDER_METRICS_COLLECTOR.md). Vercel platform CPU/RAM, frontend browser errors, Web Vitals and frontend application logs are **not currently collected**. Do not read these as zero; they are outside monitoring coverage.
+**Resource update:** Render CPU/RAM is collected by the separate [resource collector](RENDER_METRICS_COLLECTOR.md). Vercel platform CPU/RAM, browser JavaScript error telemetry and Web Vitals are **not collected**. Browser API aggregates and bounded request details are collected separately; see [browser receiver](FRONTEND_TRAFFIC_RECEIVER.en.md). Do not read these as zero; they are outside monitoring coverage.
 
 ## 3. Dashboard inventory
 
@@ -66,12 +77,17 @@ Grafana dashboard provisioning is configured in **grafana/provisioning/dashboard
 
 | Dashboard | UID | Purpose |
 | --- | --- | --- |
-| **MatchWise \| Unified Monitoring** | matchwise-unified-overview | Main operations landing page, including Supabase and auth counters |
-| **AI Job Portal - Infrastructure Overview** | ai-job-infrastructure | Detailed Oracle host history |
-| **AI Job Portal - Application Availability** | ai-job-availability | Detailed HTTP probe history |
-| **MatchWise \| Backend Logs** | matchwise-backend-logs | Deep dive into HTTP logs, status codes, P50/P95 and request IDs |
+| MatchWise \| Unified Monitoring | matchwise-unified-overview-en | English operations view |
+| MatchWise \| Unified Monitoring HU | matchwise-unified-overview | Hungarian operations view |
+| MatchWise · Service Comparison | matchwise-service-comparison-en | English service/request comparisons |
+| MatchWise · Szolgáltatások összehasonlítása HU | matchwise-service-comparison | Hungarian service/request comparisons |
+| MatchWise · Request Correlation | matchwise-request-correlation-en | English bounded request details |
+| MatchWise · Kérések összekapcsolása HU | matchwise-request-correlation | Hungarian bounded request details |
+| AI Job Portal - Infrastructure Overview | ai-job-infrastructure | Oracle host history |
+| AI Job Portal - Application Availability | ai-job-availability | Probe history |
+| MatchWise \| Backend Logs | matchwise-backend-logs | Structured backend logs |
 
-The unified dashboard covers system health, Oracle, Supabase, Render, Vercel, application/auth logs, collector status and diagnostics. Expand Diagnostics to inspect detailed HTTP logs and errors. The current JSON contains 84 panels, including two introductory panels and 82 panels within nine groups.
+The unified dashboard covers system health, Oracle, Supabase, Render, Vercel, application/auth logs, collector status and diagnostics. Expand Diagnostics to inspect detailed HTTP logs and errors. The current service-grouped Unified model contains 131 panel/row elements. Row containers are included in this number; it is not a count of 131 independent charts.
 
 Dashboard source-of-truth:
 
@@ -197,4 +213,4 @@ The operator supplied November 15 main and CV-profile feature-branch source arch
 
 The two collectors are separate. The resource collector runs as matchwise-render-metrics.service/timer from /usr/local/lib/matchwise/render-metrics-poll.py, writes ~/monitoring-exporter-metrics/matchwise_render_resources.prom, and uses the existing private render-logs.env. Timer interval: two minutes after completion, four Render API requests per run. A Git update alone does not replace the installed script. The earlier log collector still writes its own heartbeat and JSONL.
 
-The feature was deployed through file copies from feat/service-comparison while preserving the live checkout. Review git status and any untracked-file collisions before later branch integration. Do not overwrite deployed files blindly. New-dashboard Viewer access and architecture diagram refresh remain separate follow-ups. Branch/main integration completed on November 19, after the runtime changes had already been applied; no post-merge deployment is outstanding. Diagram references in this guide show the earlier twelve-rule baseline.
+The feature was deployed through file copies from feat/service-comparison while preserving the live checkout. Review git status and any untracked-file collisions before later branch integration. Do not overwrite deployed files blindly. New-dashboard Viewer access and architecture diagram refresh remain separate follow-ups. Branch/main integration completed on November 19, after the runtime changes had already been applied; no post-merge deployment is outstanding. The current English/Hungarian architecture assets include browser telemetry, Render resource collection and the 16-rule alerting configuration; see [architecture](architecture/README.en.md).

@@ -1,0 +1,310 @@
+<mxfile host="app.diagrams.net" agent="Codex" version="26.0.0">
+  <diagram id="matchwise-stack" name="Teljes stack">
+    <mxGraphModel dx="2400" dy="1760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="oracle" value="&lt;b&gt;ORACLE CLOUD VM · monitoring&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#475569;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;fontSize=21;verticalAlign=top;align=left;container=1;collapsible=0;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="500" y="100" width="1850" height="1250" />
+        </mxCell>
+        <mxCell id="browser" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;BROWSER · React application&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;API calls + response Request ID&lt;br&gt;Reports approximately every 60s&lt;br&gt;Fetch duration ends at headers&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="170" width="400" height="180" />
+        </mxCell>
+        <mxCell id="caddy" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;Caddy · public HTTPS&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;grafana-r0cecq.duckdns.org&lt;br&gt;TCP 80/443; local upstreams&lt;br&gt;Grafana + telemetry path&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="oracle">
+          <mxGeometry as="geometry" x="50" y="70" width="380" height="180" />
+        </mxCell>
+        <mxCell id="receiver" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;Browser telemetry receiver&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;Python/systemd · 127.0.0.1:9121&lt;br&gt;Aggregates + bounded v2 details&lt;br&gt;No user bodies or credentials&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="oracle">
+          <mxGeometry as="geometry" x="500" y="70" width="440" height="180" />
+        </mxCell>
+        <mxCell id="domains" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;Production origins&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;matchwise.tech&lt;br&gt;www.matchwise.tech&lt;br&gt;Both explicitly allowed&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="oracle">
+          <mxGeometry as="geometry" x="1500" y="70" width="300" height="180" />
+        </mxCell>
+        <mxCell id="renderlogs" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;RENDER · Logs API&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;Express / Pino http_request&lt;br&gt;reqId, method, status, duration&lt;br&gt;Optional backend errorCode&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b7791f;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="460" width="400" height="180" />
+        </mxCell>
+        <mxCell id="logcollector" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;Log collector&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;Python/systemd · about 60s&lt;br&gt;Allowlist + dedup + cursor&lt;br&gt;Preserves Render event time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b7791f;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="oracle">
+          <mxGeometry as="geometry" x="50" y="360" width="380" height="180" />
+        </mxCell>
+        <mxCell id="alloy" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;JSONL + Grafana Alloy&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;Backend + browser request journals&lt;br&gt;Bounded files; read-only input&lt;br&gt;Request IDs stay in records&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b7791f;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="oracle">
+          <mxGeometry as="geometry" x="500" y="360" width="440" height="180" />
+        </mxCell>
+        <mxCell id="loki" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;Loki&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;Backend / frontend log streams&lt;br&gt;LogQL + per-request correlation&lt;br&gt;No per-ID ingestion labels&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b7791f;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="oracle">
+          <mxGeometry as="geometry" x="1000" y="360" width="380" height="180" />
+        </mxCell>
+        <mxCell id="renderresources" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;RENDER · Metrics API&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;Backend CPU / memory&lt;br&gt;Provider resource measurements&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="760" width="400" height="180" />
+        </mxCell>
+        <mxCell id="resourcecollector" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;Resource collector&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;Python/systemd · about 60s&lt;br&gt;Atomic .prom textfile output&lt;br&gt;Separate from HTTP logs&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="oracle">
+          <mxGeometry as="geometry" x="50" y="660" width="380" height="180" />
+        </mxCell>
+        <mxCell id="node" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;Node Exporter&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;Oracle CPU / RAM / disk / network&lt;br&gt;Collector textfiles + heartbeat&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="oracle">
+          <mxGeometry as="geometry" x="500" y="660" width="440" height="180" />
+        </mxCell>
+        <mxCell id="prometheus" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;Prometheus&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;Normal scrapes: 60s&lt;br&gt;7 days or 2 GB retention&lt;br&gt;Aggregate metrics; no UUID labels&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="oracle">
+          <mxGeometry as="geometry" x="1000" y="660" width="380" height="180" />
+        </mxCell>
+        <mxCell id="grafana" value="&lt;div style=&quot;font-size:23px;font-weight:bold;&quot;&gt;Grafana&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;Unified / Comparison&lt;br&gt;English + HU dashboards&lt;br&gt;16 permanent alert rules&lt;br&gt;Evaluation: 1 minute&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="oracle">
+          <mxGeometry as="geometry" x="1500" y="660" width="300" height="220" />
+        </mxCell>
+        <mxCell id="supabase" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;SUPABASE · Metrics API&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;PostgreSQL / PostgREST / host&lt;br&gt;Telemetry and DB health differ&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="1080" width="400" height="180" />
+        </mxCell>
+        <mxCell id="blackbox" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;Blackbox Exporter&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;Backend + frontend + local health&lt;br&gt;HTTP probes: 60s&lt;br&gt;Probe success is not a full app test&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="oracle">
+          <mxGeometry as="geometry" x="50" y="980" width="380" height="180" />
+        </mxCell>
+        <mxCell id="storage" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;Private state and storage&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;Grafana / Prometheus / Loki volumes&lt;br&gt;Journal, cursor and dedup state&lt;br&gt;Secrets stay outside Git&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="oracle">
+          <mxGeometry as="geometry" x="500" y="980" width="440" height="180" />
+        </mxCell>
+        <mxCell id="limits" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;Coverage and interpretation limits&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;No Vercel host CPU/RAM, Web Vitals or internal AI spans&lt;br&gt;Details: 64 per browser batch; 1000 log lines per query side&lt;br&gt;Missing observations are not zero; browser reports are untrusted&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="oracle">
+          <mxGeometry as="geometry" x="1000" y="980" width="800" height="180" />
+        </mxCell>
+        <mxCell id="github" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;GITHUB&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;Reviewed source + documentation&lt;br&gt;No automatic monitoring deployment&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="1430" width="400" height="170" />
+        </mxCell>
+        <mxCell id="team" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;TEAM / OPERATOR&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;HTTPS + Grafana login&lt;br&gt;Verify actual account permissions&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="550" y="1430" width="380" height="170" />
+        </mxCell>
+        <mxCell id="telegram" value="&lt;div style=&quot;font-size:21px;font-weight:bold;&quot;&gt;TELEGRAM&lt;/div&gt;&lt;div style=&quot;font-size:17.5px;line-height:1.4;margin-top:12px;&quot;&gt;Team group&lt;br&gt;Firing / Resolved&lt;br&gt;Test evidence is per rule&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c24145;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#0f172a;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2000" y="1430" width="300" height="170" />
+        </mxCell>
+        <mxCell id="browser-caddy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563eb;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="browser" target="caddy">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="450" y="260" />
+            <mxPoint as="targetPoint" x="550" y="260" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caddy-receiver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563eb;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="caddy" target="receiver">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="930" y="260" />
+            <mxPoint as="targetPoint" x="1000" y="260" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receiver-details" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b7791f;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="receiver" target="alloy">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1220" y="350" />
+            <mxPoint as="targetPoint" x="1220" y="460" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receiver-metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0f766e;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;exitX=1.0;exitY=0.7222222222222222;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.4166666666666667;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="receiver" target="prometheus">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1440" y="300" />
+            <mxPoint as="targetPoint" x="1500" y="835" />
+            <Array as="points">
+              <mxPoint x="1465" y="300" />
+              <mxPoint x="1465" y="835" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="render-log-poll" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b7791f;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="renderlogs" target="logcollector">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="450" y="550" />
+            <mxPoint as="targetPoint" x="550" y="550" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="collector-jsonl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b7791f;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="logcollector" target="alloy">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="930" y="550" />
+            <mxPoint as="targetPoint" x="1000" y="550" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alloy-loki" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b7791f;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="alloy" target="loki">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1440" y="550" />
+            <mxPoint as="targetPoint" x="1500" y="550" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="resource-poll" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0f766e;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="renderresources" target="resourcecollector">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="450" y="850" />
+            <mxPoint as="targetPoint" x="550" y="850" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="resource-textfile" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0f766e;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="resourcecollector" target="node">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="930" y="850" />
+            <mxPoint as="targetPoint" x="1000" y="850" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="node-prom" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0f766e;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;exitX=1.0;exitY=0.6666666666666666;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.6666666666666666;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="node" target="prometheus">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1440" y="880" />
+            <mxPoint as="targetPoint" x="1500" y="880" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="probes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0f766e;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;exitX=1.0;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.15789473684210525;entryY=1.0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="blackbox" target="prometheus">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="930" y="1140" />
+            <mxPoint as="targetPoint" x="1560" y="940" />
+            <Array as="points">
+              <mxPoint x="960" y="1140" />
+              <mxPoint x="960" y="1020" />
+              <mxPoint x="1560" y="1020" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="supabase-prom" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0f766e;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.9444444444444444;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="supabase" target="prometheus">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="450" y="1170" />
+            <mxPoint as="targetPoint" x="1500" y="930" />
+            <Array as="points">
+              <mxPoint x="480" y="1170" />
+              <mxPoint x="480" y="1310" />
+              <mxPoint x="1470" y="1310" />
+              <mxPoint x="1470" y="930" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="prom-grafana" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0f766e;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;startArrow=block;startFill=1;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.4090909090909091;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="prometheus" target="grafana">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1880" y="850" />
+            <mxPoint as="targetPoint" x="2000" y="850" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="loki-grafana" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b7791f;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;startArrow=block;startFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="loki" target="grafana">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1690" y="640" />
+            <mxPoint as="targetPoint" x="2150" y="760" />
+            <Array as="points">
+              <mxPoint x="1690" y="690" />
+              <mxPoint x="2150" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="team-caddy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.8333333333333334;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="team" target="caddy">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="740" y="1430" />
+            <mxPoint as="targetPoint" x="550" y="320" />
+            <Array as="points">
+              <mxPoint x="740" y="1390" />
+              <mxPoint x="465" y="1390" />
+              <mxPoint x="465" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caddy-grafana" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;startArrow=block;startFill=1;exitX=1.0;exitY=0.7777777777777778;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.13636363636363635;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="caddy" target="grafana">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="930" y="310" />
+            <mxPoint as="targetPoint" x="2000" y="790" />
+            <Array as="points">
+              <mxPoint x="970" y="310" />
+              <mxPoint x="970" y="390" />
+              <mxPoint x="1930" y="390" />
+              <mxPoint x="1930" y="790" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alerts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#c24145;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="grafana" target="telegram">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="2150" y="980" />
+            <mxPoint as="targetPoint" x="2150" y="1430" />
+            <Array as="points">
+              <mxPoint x="2370" y="980" />
+              <mxPoint x="2370" y="1390" />
+              <mxPoint x="2150" y="1390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="manual-config" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.96;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="github" target="oracle">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="450" y="1515" />
+            <mxPoint as="targetPoint" x="500" y="1300" />
+            <Array as="points">
+              <mxPoint x="490" y="1515" />
+              <mxPoint x="490" y="1300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-app" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563eb;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="50" y="1660" />
+            <mxPoint as="targetPoint" x="110" y="1660" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0f766e;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="650" y="1660" />
+            <mxPoint as="targetPoint" x="710" y="1660" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-logs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b7791f;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1200" y="1660" />
+            <mxPoint as="targetPoint" x="1260" y="1660" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-alerts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#c24145;strokeWidth=2.5;endArrow=block;endFill=1;jettySize=auto;jumpStyle=arc;jumpSize=8;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1800" y="1660" />
+            <mxPoint as="targetPoint" x="1860" y="1660" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label-0" value="HTTPS" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=17;fontColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="465.775" y="216" width="68.44999999999999" height="33.8" />
+        </mxCell>
+        <mxCell id="label-1" value="POST" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=17;fontColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="935.62" y="216" width="58.76" height="33.8" />
+        </mxCell>
+        <mxCell id="label-2" value="v2 details / JSONL" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=17;fontColor=#b7791f;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1122.79" y="396" width="194.42" height="33.8" />
+        </mxCell>
+        <mxCell id="label-3" value="HTTPS" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=17;fontColor=#b7791f;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="465.775" y="506" width="68.44999999999999" height="33.8" />
+        </mxCell>
+        <mxCell id="label-4" value="JSONL" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=17;fontColor=#b7791f;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="930.775" y="506" width="68.44999999999999" height="33.8" />
+        </mxCell>
+        <mxCell id="label-5" value="push" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=17;fontColor=#b7791f;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1440.62" y="506" width="58.76" height="33.8" />
+        </mxCell>
+        <mxCell id="label-6" value="HTTPS" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=17;fontColor=#0f766e;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="465.775" y="806" width="68.44999999999999" height="33.8" />
+        </mxCell>
+        <mxCell id="label-7" value=".prom" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=17;fontColor=#0f766e;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="930.775" y="806" width="68.44999999999999" height="33.8" />
+        </mxCell>
+        <mxCell id="label-8" value="probe metrics / 60s" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=17;fontColor=#0f766e;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1107.945" y="1001" width="204.10999999999999" height="33.8" />
+        </mxCell>
+        <mxCell id="label-9" value="Supabase scrape / 60s" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=17;fontColor=#0f766e;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1098.255" y="1291" width="223.48999999999998" height="33.8" />
+        </mxCell>
+        <mxCell id="label-10" value="PromQL" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=17;fontColor=#0f766e;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1900.93" y="806" width="78.13999999999999" height="33.8" />
+        </mxCell>
+        <mxCell id="label-11" value="LogQL" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=17;fontColor=#b7791f;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1885.775" y="671" width="68.44999999999999" height="33.8" />
+        </mxCell>
+        <mxCell id="label-12" value="Grafana HTTPS / login" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=17;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1658.255" y="371" width="223.48999999999998" height="33.8" />
+        </mxCell>
+        <mxCell id="label-13" value="Bot API notifications" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=17;fontColor=#c24145;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2038.255" y="1371" width="223.48999999999998" height="33.8" />
+        </mxCell>
+        <mxCell id="label-14" value="MATCHWISE · MONITORING ARCHITECTURE &amp;amp; DATA FLOWS" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=30;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="11" width="840.8" height="52.0" />
+        </mxCell>
+        <mxCell id="label-15" value="Reviewed December 1, 2026 · Repository configuration and dated operator evidence · Documentation only" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=18;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="60" width="1056.26" height="35.2" />
+        </mxCell>
+        <mxCell id="label-16" value="Paired chart: request_id = reqId&lt;br&gt;Both durations use browser start time&lt;br&gt;Separate Average/P95 trend stays independent" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=18;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="984.28" y="1440" width="471.43999999999994" height="85.6" />
+        </mxCell>
+        <mxCell id="label-17" value="Browser telemetry" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=18;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="125" y="1646" width="194.42" height="35.2" />
+        </mxCell>
+        <mxCell id="label-18" value="Metrics / probes" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=18;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="725" y="1646" width="184.16" height="35.2" />
+        </mxCell>
+        <mxCell id="label-19" value="Logs / request details" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=18;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1275" y="1646" width="245.71999999999997" height="35.2" />
+        </mxCell>
+        <mxCell id="label-20" value="Notifications" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=18;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1875" y="1646" width="153.38" height="35.2" />
+        </mxCell>
+        <mxCell id="label-21" value="Grey: authenticated access / manual configuration. Application dependencies outside monitoring (e.g. AI providers) are not traced here." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontFamily=Arial;fontSize=18;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="1695" width="1405.1" height="35.2" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

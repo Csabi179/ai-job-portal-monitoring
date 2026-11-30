@@ -53,7 +53,7 @@ The dashboard shows HTTP requests/errors, error rate, backend P50/P95 response t
 
 Main overview: **AI Job Portal / MatchWise | Unified Monitoring**, UID `matchwise-unified-overview`.
 
-Backend Logs remains available for detailed troubleshooting. The overview combines Oracle VM, Render/Vercel HTTP probes, Pino HTTP logs, collector status and Supabase monitoring. Render/Vercel host CPU/RAM and frontend browser errors are not collected.
+Backend Logs remains available for detailed troubleshooting. The overview combines Oracle VM, Render/Vercel HTTP probes, Pino HTTP logs, collector status and Supabase monitoring. Render CPU/RAM is collected through its separate Metrics API path. Vercel host CPU/RAM and browser JavaScript error telemetry are not collected; browser API timing/traffic details use the separate receiver path.
 
 ## Checking collector health
 

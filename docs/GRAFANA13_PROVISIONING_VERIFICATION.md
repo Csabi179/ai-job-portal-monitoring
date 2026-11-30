@@ -1,6 +1,6 @@
 # Grafana 13 provisioning verification fix
 
-> **Current deployment — 2026-11-19:** The operator confirmed all supplied changes were already applied on Oracle. Monitoring was merged into `main` (`10f43d1`); no reinstallation is required because of that merge. [Current status](DEPLOYMENT_STATUS.md). Earlier rollout entries are historical; commands are retained for future updates or recovery.
+> **Current repository status — 2026-12-01:** Existing request-correlation work is consolidated into main. This documentation/test-data preparation requires no Oracle deployment or service restart. See [current status](DEPLOYMENT_STATUS.md). Older dated rollout notes below retain their historical scope.
 
 The reported installation completed all datasource checks: **180 targets, 143 successful unique queries, 48 empty results, zero query failures**. The four bilingual and six audit tests passed, and promtool reported success. It stopped while confirming provisioning, then restored the original dashboard file slots. The four new language models were therefore not confirmed installed.
 

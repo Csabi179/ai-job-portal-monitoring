@@ -1,5 +1,9 @@
 # Frontend monitoring teszt SSH-alagúton
 
+> **English counterpart / Angol megfelelő:** [SSH_MONITORING_TEST.en.md](SSH_MONITORING_TEST.en.md). Current repository/deployment status is documented in [DEPLOYMENT_STATUS.md](../docs/DEPLOYMENT_STATUS.md). The dated intermediate installation notes below are historical, not new post-merge tasks.
+
+
+
 A külön vite.monitoring-test.config.mjs az Oracle-on klónozott frontend
 tesztelésére készült. A normál Vite/Vercel konfigurációt nem helyettesíti.
 Node.js 24 és a package-lock.json szerinti függőségek szükségesek.

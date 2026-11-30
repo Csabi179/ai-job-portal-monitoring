@@ -1,6 +1,6 @@
 # MatchWise dashboard languages
 
-> **Current deployment — 2026-11-19:** The operator confirmed all supplied changes were already applied on Oracle. Monitoring was merged into `main` (`10f43d1`); no reinstallation is required because of that merge. [Current status](DEPLOYMENT_STATUS.md). Earlier rollout entries are historical; commands are retained for future updates or recovery.
+> **Current repository status — 2026-12-01:** Existing request-correlation work is consolidated into main. This documentation/test-data preparation requires no Oracle deployment or service restart. See [current status](DEPLOYMENT_STATUS.md). Older dated rollout notes below retain their historical scope.
 
 > **Installed service-grouped layout:** the operator confirmed the four dashboards were applied. The [installer](SERVICE_DASHBOARDS_INSTALLATION.md) is retained for future changes or recovery, not as a post-merge task. The older layout/generation procedure below is rollout history; frontend details are section 08 in the new comparison layout.
 
@@ -20,7 +20,7 @@ The Hungarian dashboards keep the existing UIDs and provisioning filenames, so e
 
 English localization covers panel and row titles, descriptions, Markdown, legends, null/status mappings, custom unit suffixes, axis labels, variable labels/choice text and table column/override names. Metric names, PromQL/LogQL expressions, request/status/route identifiers, datasource UIDs and raw variable values are preserved. The original Hungarian panel content is unchanged. No frontend deployment or new data collection is required.
 
-The previously requested removal of the comparison dashboard's backend-log and generic data-source/methodology sections remains in both languages. Frontend details remain section **06**. The Unified dashboard's own diagnostic logs remain available.
+The previously requested removal of the comparison dashboard's backend-log and generic data-source/methodology sections remains in both languages. The earlier layout placed frontend details in section **06**; the current service-grouped layout uses section **08**, with request comparison also embedded near the scorecard. The Unified dashboard's own diagnostic logs remain available.
 
 ## Generation and validation
 

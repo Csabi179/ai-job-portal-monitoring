@@ -1,36 +1,70 @@
 # MatchWise documentation / dokumentáció
 
-> **Current deployment — 2026-11-19:** The operator confirmed all supplied changes were already applied on Oracle. Monitoring was merged into `main` (`10f43d1`); no reinstallation is required because of that merge. [Current status](DEPLOYMENT_STATUS.md). Earlier rollout entries are historical; commands are retained for future updates or recovery.
+Reviewed **December 1, 2026**. Every Hungarian guide below has an English
+counterpart or an English section in the shared file. English-only documents do
+not require a Hungarian copy. Dated incident/test records remain historical;
+read [current deployment status](DEPLOYMENT_STATUS.md) before old install commands.
 
-Current dashboard trial: [service-grouped HU/EN installation with backup and rollback](SERVICE_DASHBOARDS_INSTALLATION.md).
+Start with the [architecture and operations guide](MONITORING_GUIDE.md),
+[English architecture diagram](architecture/README.en.md) and
+[current Service Comparison guide](SERVICE_COMPARISON_DASHBOARD.en.md).
 
-Updated November 18, 2026. The guides describe current repository configuration and operator-confirmed deployment; dated test records preserve what was actually checked. Hungarian originals and English editions are listed below.
+## Architecture, operation and evidence
 
-Frissítve: 2026. november 18. Az útmutatók a jelenlegi konfigurációt és az üzemeltető által visszaigazolt telepítést írják le; a dátumozott tesztnapló az elvégzett ellenőrzéseket őrzi.
+| Topic | English | Magyar |
+| --- | --- | --- |
+| Current deployment/repository status | [Shared EN/HU](DEPLOYMENT_STATUS.md) | [Shared EN/HU](DEPLOYMENT_STATUS.md) |
+| Architecture and operations | [Guide](MONITORING_GUIDE.md) | — |
+| Installation and recovery | [Guide](installation-guide.md) | — |
+| Stack/data-flow diagrams | [English diagram and guide](architecture/README.en.md) | [Magyar ábra és leírás](architecture/README.md) |
+| Monitoring plan | [English](monitoring-plan.en.md) | [Magyar](monitoring-plan.md) |
+| Verification/evidence log | [Shared test log](monitoring-tests.md) | — |
+| HTTPS access | [English](GRAFANA_HTTPS_ACCESS.en.md) | [Magyar](GRAFANA_HTTPS_ACCESS.md) |
+| Render logging | [English](RENDER_LOGGING_RUNBOOK.en.md) | [Magyar](RENDER_LOGGING_RUNBOOK.md) |
+| Render resource collection | [Shared EN/HU](RENDER_METRICS_COLLECTOR.md) | [Shared EN/HU](RENDER_METRICS_COLLECTOR.md) |
+| Supabase metrics and evidence | [English](SUPABASE_METRICS.en.md) | [Original with HU additions](SUPABASE_METRICS.md) |
 
-| Document / dokumentum | English | Magyar |
-|---|---|---|
-| Repeatable monitoring tests / Újrafuttatható tesztek | [HU/EN](testing/README.md) | [HU/EN](testing/README.md) |
-| Security overview and one-minute backend probes / Biztonsági panelek és percenkénti backend | [HU/EN](SECURITY_OVERVIEW_AND_FREQUENT_PROBES.md) | [HU/EN](SECURITY_OVERVIEW_AND_FREQUENT_PROBES.md) |
-| Render CPU/RAM collector / Render erőforrásgyűjtő | [HU/EN](RENDER_METRICS_COLLECTOR.md) | [HU/EN](RENDER_METRICS_COLLECTOR.md) |
-| Service comparison dashboard / Összehasonlító dashboard | [HU/EN](SERVICE_COMPARISON_DASHBOARD.md) | [HU/EN](SERVICE_COMPARISON_DASHBOARD.md) |
-| Service-grouped dashboards / Szolgáltatás szerinti dashboardok | [HU/EN](SERVICE_DASHBOARDS_REDESIGN.md) | [HU/EN](SERVICE_DASHBOARDS_REDESIGN.md) |
-| Three new alert rules and timing / Három új szabály és időzítés | [HU/EN](SERVICE_COMPARISON_ALERTS.md) | [HU/EN](SERVICE_COMPARISON_ALERTS.md) |
-| Controlled alert test and cleanup / Kontrollált teszt és eltávolítás | [HU/EN](SERVICE_COMPARISON_ALERT_TEST.md) | [HU/EN](SERVICE_COMPARISON_ALERT_TEST.md) |
-| Implementation and deployment status / Megvalósítás és telepítési állapot | [HU/EN](SERVICE_COMPARISON_PLAN.md) | [HU/EN](SERVICE_COMPARISON_PLAN.md) |
-| Grafana HTTPS team access / Grafana HTTPS csapathozzáférés | [English](GRAFANA_HTTPS_ACCESS.en.md) | [Magyar](GRAFANA_HTTPS_ACCESS.md) |
-| Monitoring plan / Monitoringterv | [English](monitoring-plan.en.md) | [Magyar](monitoring-plan.md) |
-| Tests for the original 12 rules / Az eredeti 12 szabály tesztparancsai | [English](alert-rule-tests.en.md) | [Magyar](alert-rule-tests.md) |
-| Alerting plan and Oracle rollout / Riasztási terv és Oracle-frissítés | [English](alerting-plan.en.md) | [Magyar](alerting-plan.md) |
-| Render logging runbook / Render-naplózási leírás | [English](RENDER_LOGGING_RUNBOOK.en.md) | [Magyar](RENDER_LOGGING_RUNBOOK.md) |
-| Architecture and data flow / Architektúra és adatáramlás | [English](architecture/README.en.md) | [Magyar](architecture/README.md) |
-| Architecture and operations guide | [Existing English guide](MONITORING_GUIDE.md) | — |
-| Installation and recovery guide | [Existing English guide](installation-guide.md) | — |
-| Supabase metrics | [Existing English guide](SUPABASE_METRICS.md) | — |
-| Verification and test evidence | [Shared English test log](monitoring-tests.md) | — |
+## Dashboards and browser telemetry
 
-The editable draw.io/SVG architecture uses Hungarian labels and is accompanied by an English guide. It shows the earlier 12-rule baseline, Caddy HTTPS access, the Telegram team group and the identified AI provider as an unverified deployment path. The November 18 resource collector and three extra rules are documented in the service comparison guides; the diagram has not yet been redrawn for that addition.
+| Topic | English | Magyar |
+| --- | --- | --- |
+| Service Comparison operation/history | [English](SERVICE_COMPARISON_DASHBOARD.en.md) | [Original](SERVICE_COMPARISON_DASHBOARD.md) |
+| Comparison status | [English](SERVICE_COMPARISON_STATUS.en.md) | [Historical original](SERVICE_COMPARISON_STATUS.md) |
+| Comparison redesign | [English](SERVICE_COMPARISON_REDESIGN.en.md) | [Historical original](SERVICE_COMPARISON_REDESIGN.md) |
+| Implementation status | [Shared EN/HU](SERVICE_COMPARISON_PLAN.md) | [Shared EN/HU](SERVICE_COMPARISON_PLAN.md) |
+| Service-grouped layout | [Shared EN/HU](SERVICE_DASHBOARDS_REDESIGN.md) | [Shared EN/HU](SERVICE_DASHBOARDS_REDESIGN.md) |
+| Dashboard installation/recovery | [English with HU summary](SERVICE_DASHBOARDS_INSTALLATION.md) | [HU summary](SERVICE_DASHBOARDS_INSTALLATION.md) |
+| Dashboard language identities | [Guide](DASHBOARD_LANGUAGES.md) | — |
+| Final audit and historical fixtures | [English](DASHBOARD_FINAL_AUDIT.en.md) | [Historical original](DASHBOARD_FINAL_AUDIT.md) |
+| Visual audit evidence | [Record](DASHBOARD_VISUAL_AUDIT.md) | — |
+| Grafana 13 storage verifier | [Guide](GRAFANA13_PROVISIONING_VERIFICATION.md) | — |
+| Browser API measurement plan | [English](FRONTEND_API_TRAFFIC_PLAN.en.md) | [Original](FRONTEND_API_TRAFFIC_PLAN.md) |
+| Browser traffic receiver | [English](FRONTEND_TRAFFIC_RECEIVER.en.md) | [Original/history](FRONTEND_TRAFFIC_RECEIVER.md) |
+| Detail metric semantics | [English](FRONTEND_DETAIL_MONITORING.en.md) | [Original](FRONTEND_DETAIL_MONITORING.md) |
+| Production activation | [English](FRONTEND_PRODUCTION_ACTIVATION.en.md) | [Original/history](FRONTEND_PRODUCTION_ACTIVATION.md) |
+| SSH/Vite testing | [English](FRONTEND_SSH_TEST.en.md) | [Original/history](FRONTEND_SSH_TEST.md) |
+| Frontend-copy SSH guide | [English](../frontend-test/SSH_MONITORING_TEST.en.md) | [Magyar](../frontend-test/SSH_MONITORING_TEST.md) |
+| Selected-range API count | [Shared EN/HU](FRONTEND_SELECTED_RANGE_COUNT.md) | [Shared EN/HU](FRONTEND_SELECTED_RANGE_COUNT.md) |
+| Request correlation/chart/click links | [Guide](REQUEST_CORRELATION.md) | — |
 
-English Telegram delivery is evidenced by the Node Exporter test; the operator later confirmed the team-group destination. The original 12 rule UIDs, conditions and timing remain unchanged; three new rules were added on November 18. See [TEST-11](monitoring-tests.md#test-11-node-exporter-delivery), [TEST-13](monitoring-tests.md#test-13-telegram-group-delivery), and the [alerting runbook](alerting-plan.en.md#deployment).
+## Alerting and tests
 
-**Translation maintenance:** when changing a paired document, update both language editions, including commands, selectors, timing values and evidence status. Preserve stable rule UIDs and test references. Never infer new successful tests from a translation. Update this index when adding another Hungarian document and its English edition.
+| Topic | English | Magyar |
+| --- | --- | --- |
+| Alerting plan | [English](alerting-plan.en.md) | [Magyar](alerting-plan.md) |
+| Original twelve-rule test procedures | [English](alert-rule-tests.en.md) | [Magyar](alert-rule-tests.md) |
+| Additional backend rules and timing | [Shared EN/HU](SERVICE_COMPARISON_ALERTS.md) | [Shared EN/HU](SERVICE_COMPARISON_ALERTS.md) |
+| Controlled synthetic test/cleanup | [Shared EN/HU](SERVICE_COMPARISON_ALERT_TEST.md) | [Shared EN/HU](SERVICE_COMPARISON_ALERT_TEST.md) |
+| HTTP signals and one-minute probes | [Shared EN/HU](SECURITY_OVERVIEW_AND_FREQUENT_PROBES.md) | [Shared EN/HU](SECURITY_OVERVIEW_AND_FREQUENT_PROBES.md) |
+| Repeatable tests | [Shared EN/HU](testing/README.md) | [Shared EN/HU](testing/README.md) |
+| Historical fixture provenance | [Guide](testing/HISTORICAL_DASHBOARD_FIXTURES.md) | — |
+
+The current configured total is **16 permanent alert rules**. The original twelve
+rule procedures and older three-rule synthetic tests document their own scope,
+not a completed live test of every current rule. Current evidence limits are
+explicit in the [test log](monitoring-tests.md).
+
+English counterparts consolidate current procedures and the meaning of historical
+evidence; they do not repeat every obsolete intermediate command as an active
+instruction. Maintain both sides of paired guides and this index when updating
+them. Keep credentials, private logs and personal data outside documentation.
